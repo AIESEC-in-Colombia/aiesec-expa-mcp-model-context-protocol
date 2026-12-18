@@ -11,7 +11,10 @@ function printHelp(): void {
   console.error(`aiesec-expa-mcp-model-context-protocol (aiesec-expa-mcp)
 
 Usage:
-  aiesec-expa-mcp [options]
+  aiesec-expa-mcp [command] [options]
+
+Commands:
+  login                     Run interactive browser / OAuth login and cache token
 
 Options:
   --transport <stdio|http>  Transport mode (default: stdio)
@@ -32,6 +35,12 @@ async function main(): Promise<void> {
 
   const config = loadConfig(process.env, argv);
   const tokenProvider = createTokenProvider(config);
+
+  if (argv[0] === 'login') {
+    await tokenProvider.getToken({ forceRefresh: true });
+    console.error(`[aiesec-expa-mcp] Authenticated (${tokenProvider.getMode()}) and cached token.`);
+    process.exit(0);
+  }
 
   const graphqlClient = new ExpaGraphQLClient({
     graphqlUrl: config.graphqlUrl,

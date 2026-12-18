@@ -1,13 +1,22 @@
-export type AuthMode = 'auto' | 'token' | 'login';
+import os from 'node:os';
+import path from 'node:path';
+
+export type AuthMode = 'auto' | 'token' | 'oauth' | 'popup' | 'remote';
 export type TransportMode = 'stdio' | 'http';
 
 export interface ExpaMcpConfig {
   authMode: AuthMode;
   token?: string;
-  email?: string;
-  password?: string;
-  cdpEndpoint?: string;
-  chromiumExecutablePath?: string;
+  oauthClientId?: string;
+  oauthClientSecret?: string;
+  oauthAuthorizeUrl: string;
+  oauthTokenUrl: string;
+  oauthRedirectUri: string;
+  oauthScope?: string;
+  tokenEndpoint?: string;
+  tokenEndpointAuth?: string;
+  popupTimeoutMs: number;
+  openBrowser: boolean;
   tokenTtlMs: number;
   tokenCachePath?: string;
   validateCachedToken: boolean;
@@ -43,7 +52,13 @@ function parsePort(value: string | undefined, defaultValue: number): number {
 
 function parseAuthMode(value: string | undefined): AuthMode {
   const normalized = value?.trim().toLowerCase();
-  if (normalized === 'token' || normalized === 'login' || normalized === 'auto') {
+  if (
+    normalized === 'token' ||
+    normalized === 'oauth' ||
+    normalized === 'popup' ||
+    normalized === 'remote' ||
+    normalized === 'auto'
+  ) {
     return normalized;
   }
   return 'auto';
@@ -59,15 +74,25 @@ export function loadConfig(
   env: Record<string, string | undefined> = process.env,
   argv: string[] = [],
 ): ExpaMcpConfig {
+  const defaultCachePath = path.join(os.homedir(), '.aiesec-expa-mcp', 'token.json');
+
   const config: ExpaMcpConfig = {
     authMode: parseAuthMode(env.EXPA_AUTH_MODE),
     token: env.EXPA_TOKEN?.trim() || env.EXPA_ACCESS_TOKEN?.trim() || undefined,
-    email: env.EXPA_EMAIL?.trim() || undefined,
-    password: env.EXPA_PASSWORD || undefined,
-    cdpEndpoint: env.EXPA_CDP_ENDPOINT?.trim() || undefined,
-    chromiumExecutablePath: env.EXPA_CHROMIUM_EXECUTABLE_PATH?.trim() || undefined,
+    oauthClientId: env.EXPA_OAUTH_CLIENT_ID?.trim() || undefined,
+    oauthClientSecret: env.EXPA_OAUTH_CLIENT_SECRET?.trim() || undefined,
+    oauthAuthorizeUrl: env.EXPA_OAUTH_AUTHORIZE_URL?.trim() || 'https://auth.aiesec.org/oauth/authorize',
+    oauthTokenUrl: env.EXPA_OAUTH_TOKEN_URL?.trim() || 'https://auth.aiesec.org/oauth/token',
+    oauthRedirectUri: env.EXPA_OAUTH_REDIRECT_URI?.trim() || 'http://127.0.0.1:8765/callback',
+    oauthScope: env.EXPA_OAUTH_SCOPE?.trim() || undefined,
+    tokenEndpoint: env.EXPA_TOKEN_ENDPOINT?.trim() || undefined,
+    tokenEndpointAuth: env.EXPA_TOKEN_ENDPOINT_AUTH?.trim() || undefined,
+    popupTimeoutMs: parsePositiveInt(env.EXPA_POPUP_TIMEOUT_MS, 5 * 60 * 1000),
+    openBrowser: parseBoolean(env.EXPA_OPEN_BROWSER, true),
     tokenTtlMs: parsePositiveInt(env.EXPA_TOKEN_TTL_MS, 55 * 60 * 1000),
-    tokenCachePath: env.EXPA_TOKEN_CACHE_PATH?.trim() || undefined,
+    tokenCachePath: env.EXPA_TOKEN_CACHE_PATH !== undefined
+      ? env.EXPA_TOKEN_CACHE_PATH.trim() || undefined
+      : defaultCachePath,
     validateCachedToken: parseBoolean(env.EXPA_VALIDATE_CACHED_TOKEN, true),
     graphqlUrl: env.EXPA_GRAPHQL_URL?.trim() || 'https://gis-api.aiesec.org/graphql',
     analyticsUrl: (env.EXPA_ANALYTICS_URL?.trim() || 'https://analytics.api.aiesec.org/v2').replace(/\/+$/, ''),
@@ -89,7 +114,7 @@ export function loadConfig(
       config.httpHost = next;
       i++;
     } else if (arg === '--port' && next) {
-      config.httpPort = parsePositiveInt(next, config.httpPort);
+      config.httpPort = parsePort(next, config.httpPort);
       i++;
     } else if (arg === '--read-only') {
       config.readOnly = true;

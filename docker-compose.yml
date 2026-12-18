@@ -7,17 +7,9 @@ services:
     environment:
       EXPA_AUTH_MODE: ${EXPA_AUTH_MODE:-auto}
       EXPA_TOKEN: ${EXPA_TOKEN:-}
-      EXPA_EMAIL: ${EXPA_EMAIL:-}
-      EXPA_PASSWORD: ${EXPA_PASSWORD:-}
-      EXPA_CDP_ENDPOINT: ${EXPA_CDP_ENDPOINT:-}
+      EXPA_TOKEN_ENDPOINT: ${EXPA_TOKEN_ENDPOINT:-}
+      EXPA_TOKEN_ENDPOINT_AUTH: ${EXPA_TOKEN_ENDPOINT_AUTH:-}
       EXPA_ALLOW_MUTATIONS: ${EXPA_ALLOW_MUTATIONS:-false}
       EXPA_READ_ONLY: ${EXPA_READ_ONLY:-false}
       MCP_HTTP_AUTH_TOKEN: ${MCP_HTTP_AUTH_TOKEN:-}
-    restart: unless-stopped
-
-  browserless:
-    image: ghcr.io/browserless/chromium:latest
-    profiles: ["login"]
-    environment:
-      TOKEN: ${BROWSERLESS_TOKEN:-change-me}
     restart: unless-stopped

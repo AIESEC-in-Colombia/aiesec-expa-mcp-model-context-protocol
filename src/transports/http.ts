@@ -1,6 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import http from 'node:http';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import type { TokenProviderMode } from '../auth/token-provider.js';
 import type { ExpaMcpConfig } from '../config.js';
 import type { ExpaAnalyticsClient } from '../clients/expa-analytics-client.js';
 import type { ExpaGraphQLClient } from '../clients/expa-graphql-client.js';
@@ -25,7 +26,7 @@ function isAuthorized(req: http.IncomingMessage, expectedToken?: string): boolea
 
 export function createHttpMcpServer(deps: {
   config: ExpaMcpConfig;
-  authMode: 'static' | 'login';
+  authMode: TokenProviderMode;
   graphqlClient: ExpaGraphQLClient;
   analyticsClient: ExpaAnalyticsClient;
 }): http.Server {
@@ -107,7 +108,7 @@ export function createHttpMcpServer(deps: {
 
 export async function startHttpTransport(deps: {
   config: ExpaMcpConfig;
-  authMode: 'static' | 'login';
+  authMode: TokenProviderMode;
   graphqlClient: ExpaGraphQLClient;
   analyticsClient: ExpaAnalyticsClient;
 }): Promise<HttpServerHandle> {

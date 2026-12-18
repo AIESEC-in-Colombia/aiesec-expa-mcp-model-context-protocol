@@ -9,15 +9,22 @@ describe('createTokenProvider & loadConfig', () => {
     expect(provider.getMode()).toBe('static');
   });
 
-  it('selects login provider in auto mode when EXPA_EMAIL and EXPA_PASSWORD are set', () => {
-    const cfg = loadConfig({ EXPA_EMAIL: 'a@b.org', EXPA_PASSWORD: 'pw' });
+  it('selects oauth provider in auto mode when EXPA_OAUTH_CLIENT_ID is set', () => {
+    const cfg = loadConfig({ EXPA_OAUTH_CLIENT_ID: 'client-123' });
     const provider = createTokenProvider(cfg);
-    expect(provider.getMode()).toBe('login');
+    expect(provider.getMode()).toBe('oauth');
   });
 
-  it('throws when no credentials are configured', () => {
+  it('selects remote provider in auto mode when EXPA_TOKEN_ENDPOINT is set', () => {
+    const cfg = loadConfig({ EXPA_TOKEN_ENDPOINT: 'https://example.com/token' });
+    const provider = createTokenProvider(cfg);
+    expect(provider.getMode()).toBe('remote');
+  });
+
+  it('falls back to interactive popup in auto mode when no env credentials are set', () => {
     const cfg = loadConfig({});
-    expect(() => createTokenProvider(cfg)).toThrow(/No EXPA credentials configured/);
+    const provider = createTokenProvider(cfg);
+    expect(provider.getMode()).toBe('popup');
   });
 
   it('parses CLI flags', () => {

@@ -1,5 +1,7 @@
 import type { ExpaMcpConfig } from '../config.js';
-import { LoginTokenProvider } from './login-token-provider.js';
+import { OAuth2TokenProvider } from './oauth2-token-provider.js';
+import { InteractivePopupTokenProvider } from './popup-token-provider.js';
+import { RemoteTokenProvider } from './remote-token-provider.js';
 import { StaticTokenProvider } from './static-token-provider.js';
 import type { TokenProvider } from './token-provider.js';
 
@@ -11,41 +13,78 @@ export function createTokenProvider(config: ExpaMcpConfig): TokenProvider {
     return new StaticTokenProvider(config.token);
   }
 
-  if (config.authMode === 'login') {
-    if (!config.email || !config.password) {
-      throw new Error('EXPA_AUTH_MODE=login requires EXPA_EMAIL and EXPA_PASSWORD to be set.');
+  if (config.authMode === 'oauth') {
+    if (!config.oauthClientId) {
+      throw new Error('EXPA_AUTH_MODE=oauth requires EXPA_OAUTH_CLIENT_ID to be set.');
     }
-    return new LoginTokenProvider({
-      email: config.email,
-      password: config.password,
-      cdpEndpoint: config.cdpEndpoint,
-      chromiumExecutablePath: config.chromiumExecutablePath,
-      graphqlUrl: config.graphqlUrl,
+    return new OAuth2TokenProvider({
+      clientId: config.oauthClientId,
+      clientSecret: config.oauthClientSecret,
+      authorizeUrl: config.oauthAuthorizeUrl,
+      tokenUrl: config.oauthTokenUrl,
+      redirectUri: config.oauthRedirectUri,
+      scope: config.oauthScope,
       ttlMs: config.tokenTtlMs,
+      timeoutMs: config.popupTimeoutMs,
       cachePath: config.tokenCachePath,
-      validateCachedToken: config.validateCachedToken,
+      openBrowser: config.openBrowser,
     });
   }
 
-  // auto mode: prefer static token if provided, otherwise login credentials
+  if (config.authMode === 'remote') {
+    if (!config.tokenEndpoint) {
+      throw new Error('EXPA_AUTH_MODE=remote requires EXPA_TOKEN_ENDPOINT to be set.');
+    }
+    return new RemoteTokenProvider({
+      endpoint: config.tokenEndpoint,
+      authHeader: config.tokenEndpointAuth,
+      ttlMs: config.tokenTtlMs,
+    });
+  }
+
+  if (config.authMode === 'popup') {
+    return new InteractivePopupTokenProvider({
+      graphqlUrl: config.graphqlUrl,
+      ttlMs: config.tokenTtlMs,
+      timeoutMs: config.popupTimeoutMs,
+      cachePath: config.tokenCachePath,
+      validateCachedToken: config.validateCachedToken,
+      openBrowser: config.openBrowser,
+    });
+  }
+
+  // auto mode: static token -> OAuth2 client -> remote endpoint -> interactive browser popup
   if (config.token) {
     return new StaticTokenProvider(config.token);
   }
-
-  if (config.email && config.password) {
-    return new LoginTokenProvider({
-      email: config.email,
-      password: config.password,
-      cdpEndpoint: config.cdpEndpoint,
-      chromiumExecutablePath: config.chromiumExecutablePath,
-      graphqlUrl: config.graphqlUrl,
+  if (config.oauthClientId) {
+    return new OAuth2TokenProvider({
+      clientId: config.oauthClientId,
+      clientSecret: config.oauthClientSecret,
+      authorizeUrl: config.oauthAuthorizeUrl,
+      tokenUrl: config.oauthTokenUrl,
+      redirectUri: config.oauthRedirectUri,
+      scope: config.oauthScope,
       ttlMs: config.tokenTtlMs,
+      timeoutMs: config.popupTimeoutMs,
       cachePath: config.tokenCachePath,
-      validateCachedToken: config.validateCachedToken,
+      openBrowser: config.openBrowser,
+    });
+  }
+  if (config.tokenEndpoint) {
+    return new RemoteTokenProvider({
+      endpoint: config.tokenEndpoint,
+      authHeader: config.tokenEndpointAuth,
+      ttlMs: config.tokenTtlMs,
     });
   }
 
-  throw new Error(
-    'No EXPA credentials configured. Provide EXPA_TOKEN (static token adapter) or EXPA_EMAIL + EXPA_PASSWORD (automated login adapter).',
-  );
+  return new InteractivePopupTokenProvider({
+    graphqlUrl: config.graphqlUrl,
+    ttlMs: config.tokenTtlMs,
+    timeoutMs: config.popupTimeoutMs,
+    cachePath: config.tokenCachePath,
+    validateCachedToken: config.validateCachedToken,
+    openBrowser: config.openBrowser,
+  });
 }

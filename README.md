@@ -8,9 +8,11 @@ A production-ready, harness-agnostic **Model Context Protocol** server for AIESE
 
 ## Features
 
-- **Dual Authentication Adapters (Ports & Adapters):**
-  1. **Static Token Adapter (`EXPA_TOKEN`):** Accepts an existing `expa-v4-aiesec_token` cookie or `Bearer <token>` directly — zero browser dependencies required.
-  2. **Automated Login Adapter (`EXPA_EMAIL` + `EXPA_PASSWORD`):** Automates `auth.aiesec.org/members/sign_in` (including the `/members/password` fallback when OTP is presented) via `playwright-core` (local Chromium or remote Browserless `EXPA_CDP_ENDPOINT`), extracts `expa-v4-aiesec_token`, caches it with TTL + `currentPerson` validation, deduplicates concurrent logins, and auto-refreshes once on `401/403`.
+- **Zero-Playwright Authentication Adapters (Ports & Adapters):**
+  1. **Interactive Browser Popup (`popup`, default fallback):** Works out of the box for any AIESECer without an OAuth `client_id` or headless browser. Spins up a one-time `127.0.0.1` loopback server, opens your real browser to sign in on `expa.aiesec.org` (Google / Email / OTP), validates the token against `gis-api.aiesec.org`, and caches it (`0600`).
+  2. **OAuth 2.0 Authorization Code + PKCE (`oauth`):** Standard `S256` PKCE flow with `127.0.0.1` loopback callback and `refresh_token` support (`EXPA_OAUTH_CLIENT_ID`).
+  3. **Static Token Adapter (`token`):** Accepts `EXPA_TOKEN` / `EXPA_ACCESS_TOKEN` (`expa-v4-aiesec_token` or `Bearer <token>`).
+  4. **Remote Token Endpoint (`remote`):** Fetches and caches tokens from an external HTTP endpoint (`EXPA_TOKEN_ENDPOINT`, e.g., an internal token broker or n8n `getAuthToken` webhook).
 - **Dual Transport Layers:**
   1. **`stdio` (default):** Works out of the box with Antigravity, Claude Desktop, Cursor, VS Code, Claude Code, and `docker run -i --rm`.
   2. **Streamable HTTP (`--transport http`):** Exposes `/mcp` and `GET /healthz` for Docker, Dokploy, and n8n, with optional `MCP_HTTP_AUTH_TOKEN` bearer protection and per-request `X-EXPA-Token` header override.
@@ -73,7 +75,7 @@ A production-ready, harness-agnostic **Model Context Protocol** server for AIESE
 }
 ```
 
-Using automated login instead of a static token:
+Using interactive browser popup (zero-config, no password stored):
 
 ```json
 {
@@ -82,9 +84,7 @@ Using automated login instead of a static token:
       "command": "npx",
       "args": ["-y", "@aiesec-co/aiesec-expa-mcp-model-context-protocol"],
       "env": {
-        "EXPA_AUTH_MODE": "login",
-        "EXPA_EMAIL": "you@aiesec.org",
-        "EXPA_PASSWORD": "your-password",
+        "EXPA_AUTH_MODE": "popup",
         "EXPA_ALLOW_MUTATIONS": "false"
       }
     }

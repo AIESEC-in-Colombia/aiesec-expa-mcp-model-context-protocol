@@ -1,3 +1,5 @@
+export type TokenProviderMode = 'static' | 'oauth' | 'popup' | 'remote';
+
 export interface TokenRequestOptions {
   forceRefresh?: boolean;
 }
@@ -5,7 +7,7 @@ export interface TokenRequestOptions {
 export interface TokenProvider {
   getToken(options?: TokenRequestOptions): Promise<string>;
   invalidate(): void;
-  getMode(): 'static' | 'login';
+  getMode(): TokenProviderMode;
   canRefresh(): boolean;
 }
 

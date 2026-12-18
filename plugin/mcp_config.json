@@ -7,9 +7,8 @@
         "@aiesec-co/aiesec-expa-mcp-model-context-protocol"
       ],
       "env": {
+        "EXPA_AUTH_MODE": "auto",
         "EXPA_TOKEN": "",
-        "EXPA_EMAIL": "",
-        "EXPA_PASSWORD": "",
         "EXPA_ALLOW_MUTATIONS": "false"
       }
     }
