@@ -1,6 +1,6 @@
 # AIESEC EXPA Model Context Protocol Server
 
-> **Note on terminology:** In AIESEC, **MCP** traditionally stands for *Member Committee President*. In this repository, **Model Context Protocol** refers to the open AI tool-integration standard ([modelcontextprotocol.io](https://modelcontextprotocol.io)). The repository and package are intentionally named `aiesec-expa-model-context-protocol` to avoid ambiguity across AIESEC entities.
+> **Note on terminology:** In AIESEC, **MCP** traditionally stands for *Member Committee President*. In this repository, **Model Context Protocol** refers to the open AI tool-integration standard ([modelcontextprotocol.io](https://modelcontextprotocol.io)). The repository and package are intentionally named `aiesec-expa-mcp-model-context-protocol` to avoid ambiguity across AIESEC entities.
 
 A production-ready, harness-agnostic **Model Context Protocol** server for AIESEC's **EXPA / GIS** ecosystem (`gis-api.aiesec.org/graphql` and `analytics.api.aiesec.org/v2`). Built by **AIESEC in Colombia** and designed to be reusable by any AIESEC Member Committee (MC) or Local Committee (LC) worldwide.
 
@@ -24,7 +24,7 @@ A production-ready, harness-agnostic **Model Context Protocol** server for AIESE
 
 | Dimension | TypeScript (`@modelcontextprotocol/sdk`) | Python (`FastMCP` + `uvx`) |
 | :--- | :--- | :--- |
-| **Zero-install distribution** | `npx -y @aiesec-co/aiesec-expa-model-context-protocol` | `uvx aiesec-expa-mcp` (requires `uv` installed) |
+| **Zero-install distribution** | `npx -y @aiesec-co/aiesec-expa-mcp-model-context-protocol` | `uvx aiesec-expa-mcp` (requires `uv` installed) |
 | **Playwright / CDP parity** | Native JS/TS Playwright matching n8n `getAuthToken` | Requires Python Playwright + asyncio loop |
 | **Transports** | Built-in `StdioServerTransport` & `StreamableHTTPServerTransport` | Built-in stdio & HTTP/SSE |
 | **Schema validation** | Strict `zod` schemas + TypeScript types | Pydantic + type hints |
@@ -64,7 +64,7 @@ A production-ready, harness-agnostic **Model Context Protocol** server for AIESE
   "mcpServers": {
     "aiesec-expa": {
       "command": "npx",
-      "args": ["-y", "@aiesec-co/aiesec-expa-model-context-protocol"],
+      "args": ["-y", "@aiesec-co/aiesec-expa-mcp-model-context-protocol"],
       "env": {
         "EXPA_TOKEN": "your-expa-v4-aiesec_token"
       }
@@ -80,7 +80,7 @@ Using automated login instead of a static token:
   "mcpServers": {
     "aiesec-expa": {
       "command": "npx",
-      "args": ["-y", "@aiesec-co/aiesec-expa-model-context-protocol"],
+      "args": ["-y", "@aiesec-co/aiesec-expa-mcp-model-context-protocol"],
       "env": {
         "EXPA_AUTH_MODE": "login",
         "EXPA_EMAIL": "you@aiesec.org",

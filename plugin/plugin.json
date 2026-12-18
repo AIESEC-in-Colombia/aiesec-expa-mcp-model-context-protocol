@@ -7,7 +7,7 @@
     "name": "AIESEC in Colombia",
     "url": "https://github.com/AIESEC-in-Colombia"
   },
-  "repository": "https://github.com/AIESEC-in-Colombia/aiesec-expa-model-context-protocol",
+  "repository": "https://github.com/AIESEC-in-Colombia/aiesec-expa-mcp-model-context-protocol",
   "suggestedPrompts": [
     "Get my current EXPA profile and home committee",
     "Search EXPA applications for Colombia (MC 1551) from the last 30 days",

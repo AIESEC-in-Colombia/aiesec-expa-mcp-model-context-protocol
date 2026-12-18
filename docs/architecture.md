@@ -2,7 +2,7 @@
 
 ## Overview
 
-`aiesec-expa-model-context-protocol` follows a **Ports & Adapters** design:
+`aiesec-expa-mcp-model-context-protocol` follows a **Ports & Adapters** design:
 
 1. **Auth Port (`TokenProvider`):**
    - `StaticTokenProvider`: wraps `EXPA_TOKEN` / `EXPA_ACCESS_TOKEN`, normalizing optional `Bearer ` prefixes.

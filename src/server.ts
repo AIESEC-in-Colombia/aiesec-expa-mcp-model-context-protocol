@@ -21,7 +21,7 @@ export interface CreateExpaMcpServerDeps {
 
 export function createExpaMcpServer(deps: CreateExpaMcpServerDeps): McpServer {
   const server = new McpServer({
-    name: 'aiesec-expa-model-context-protocol',
+    name: 'aiesec-expa-mcp-model-context-protocol',
     version: '0.1.0',
   });
 

@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@aiesec-co/aiesec-expa-model-context-protocol"
+        "@aiesec-co/aiesec-expa-mcp-model-context-protocol"
       ],
       "env": {
         "EXPA_TOKEN": "",

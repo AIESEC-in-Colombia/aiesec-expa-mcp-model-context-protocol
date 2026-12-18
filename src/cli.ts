@@ -8,7 +8,7 @@ import { startHttpTransport } from './transports/http.js';
 import { startStdioTransport } from './transports/stdio.js';
 
 function printHelp(): void {
-  console.error(`aiesec-expa-model-context-protocol (aiesec-expa-mcp)
+  console.error(`aiesec-expa-mcp-model-context-protocol (aiesec-expa-mcp)
 
 Usage:
   aiesec-expa-mcp [options]
