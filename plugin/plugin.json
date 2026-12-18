@@ -1,0 +1,16 @@
+{
+  "name": "aiesec-expa",
+  "displayName": "AIESEC EXPA",
+  "version": "0.1.0",
+  "description": "AIESEC EXPA & GIS Model Context Protocol integration for querying people, applications, opportunities, committees, LC alignments, and performance analytics.",
+  "author": {
+    "name": "AIESEC in Colombia",
+    "url": "https://github.com/AIESEC-in-Colombia"
+  },
+  "repository": "https://github.com/AIESEC-in-Colombia/aiesec-expa-model-context-protocol",
+  "suggestedPrompts": [
+    "Get my current EXPA profile and home committee",
+    "Search EXPA applications for Colombia (MC 1551) from the last 30 days",
+    "Get LC alignments for MC Colombia (1551) and performance analytics"
+  ]
+}

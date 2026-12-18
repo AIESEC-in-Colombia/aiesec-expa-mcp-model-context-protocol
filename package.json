@@ -1,0 +1,72 @@
+{
+  "name": "@aiesec-co/aiesec-expa-model-context-protocol",
+  "version": "0.1.0",
+  "description": "Model Context Protocol (MCP) server for AIESEC EXPA & GIS APIs — supports static token and automated Playwright login adapters, stdio and Streamable HTTP transports.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AIESEC-in-Colombia/aiesec-expa-model-context-protocol.git"
+  },
+  "homepage": "https://github.com/AIESEC-in-Colombia/aiesec-expa-model-context-protocol#readme",
+  "keywords": [
+    "aiesec",
+    "expa",
+    "gis",
+    "mcp",
+    "model-context-protocol",
+    "graphql"
+  ],
+  "bin": {
+    "aiesec-expa-model-context-protocol": "./dist/cli.js",
+    "aiesec-expa-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "plugin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/cli.ts --format esm --dts --clean --sourcemap",
+    "dev": "tsc --watch",
+    "start": "node dist/cli.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.25.76"
+  },
+  "peerDependencies": {
+    "playwright-core": "^1.50.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright-core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.15.0",
+    "@vitest/coverage-v8": "^3.2.0",
+    "eslint": "^9.39.0",
+    "globals": "^17.0.0",
+    "playwright-core": "^1.58.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.50.0",
+    "vitest": "^3.2.0"
+  }
+}

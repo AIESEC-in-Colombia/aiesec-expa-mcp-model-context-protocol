@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "aiesec-expa": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@aiesec-co/aiesec-expa-model-context-protocol"
+      ],
+      "env": {
+        "EXPA_TOKEN": "",
+        "EXPA_EMAIL": "",
+        "EXPA_PASSWORD": "",
+        "EXPA_ALLOW_MUTATIONS": "false"
+      }
+    }
+  }
+}
