@@ -55,6 +55,9 @@ docker compose up -d
 - [Arquitectura y Patrones de Diseño](../architecture.md) — diagrama y patrones aplicados
 - [Glosario](../glossary.md) — acrónimos de AIESEC y términos de MCP / Cloudflare Code Mode
 
-## Licencia
+## Licencia y Créditos
 
-MIT — [AIESEC in Colombia](https://github.com/AIESEC-in-Colombia)
+**Creado por AIESECers, para AIESECers** — hecho con ❤️ desde Colombia para todos los AIESECers del mundo.
+
+- **Sergio Julian Zona Moreno** — Creador y mantenedor · [GitHub (@SergioZona)](https://github.com/SergioZona) · [LinkedIn](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
+- **Licencia:** MIT — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (todos los derechos pertenecen a AIESEC International). Ver [LICENSE](../../LICENSE).
