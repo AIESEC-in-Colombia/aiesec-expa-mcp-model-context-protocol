@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import http from 'node:http';
+import { captureTokenWithBrowserPopup, findSystemChromiumBrowser } from './browser-auto-capture.js';
 import {
   clearTokenCache,
   createDefaultTokenValidator,
@@ -11,6 +12,11 @@ import {
 } from './token-cache.js';
 import { normalizeToken, type TokenProvider, type TokenRequestOptions } from './token-provider.js';
 
+export type AutoCaptureFn = (options: {
+  timeoutMs?: number;
+  onValidate?: (token: string) => Promise<boolean>;
+}) => Promise<string>;
+
 export interface InteractivePopupTokenProviderOptions {
   graphqlUrl: string;
   ttlMs?: number;
@@ -20,6 +26,7 @@ export interface InteractivePopupTokenProviderOptions {
   validateCachedToken?: boolean;
   openBrowser?: boolean;
   browserOpener?: BrowserOpener;
+  autoCapture?: AutoCaptureFn;
   tokenValidator?: TokenValidator;
   now?: () => number;
 }
@@ -149,7 +156,23 @@ export class InteractivePopupTokenProvider implements TokenProvider {
     return null;
   }
 
-  private runPopupFlow(): Promise<string> {
+  private async runPopupFlow(): Promise<string> {
+    // Prefer zero-copy-paste auto-capture popup via system Chrome/Edge when available
+    if (this.options.autoCapture || (!this.options.browserOpener && findSystemChromiumBrowser())) {
+      const captureFn = this.options.autoCapture ?? captureTokenWithBrowserPopup;
+      const token = await captureFn({
+        timeoutMs: this.timeoutMs,
+        onValidate: this.tokenValidator,
+      });
+      const currentNow = this.now();
+      const expiresAt = currentNow + this.ttlMs;
+      this.cachedToken = token;
+      this.expiresAt = expiresAt;
+      this.lastValidatedAt = currentNow;
+      writeTokenCache(this.options.cachePath, { token, expiresAt });
+      return token;
+    }
+
     const state = crypto.randomBytes(16).toString('hex');
 
     return new Promise<string>((resolve, reject) => {
