@@ -60,4 +60,4 @@ docker compose up -d
 **Creado por AIESECers, para AIESECers** — hecho con 💛💙❤️ desde Colombia 🇨🇴 para todos los AIESECers del mundo.
 
 - **Sergio Julian Zona Moreno** — Creador y mantenedor · [GitHub (@SergioZona)](https://github.com/SergioZona) · [LinkedIn](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
-- **Licencia:** MIT — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (todos los derechos pertenecen a AIESEC International). Ver [LICENSE](../../LICENSE).
+- **Licencia:** AIESEC Internal Source-Available License — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (uso exclusivo para actividades oficiales de AIESEC; los AIESECers pueden usar, modificar y contribuir). Ver [LICENSE](../../LICENSE).

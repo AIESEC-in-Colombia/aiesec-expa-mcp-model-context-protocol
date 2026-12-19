@@ -1,21 +1,36 @@
-MIT License
+AIESEC Internal Source-Available License
 
 Copyright (c) 2026 AIESEC International Inc. (https://aiesec.org)
+All rights reserved except as expressly granted below.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Scope of Permission (AIESEC Use Only)
+Permission is hereby granted, free of charge, to AIESEC International Inc., its
+recognized Member Committees (MCs), Local Committees (LCs), and authorized
+AIESEC members and alumni ("Authorized Users") to use, copy, modify, fork,
+contribute to, and deploy this software and associated documentation files
+(the "Software"), solely for internal, non-commercial AIESEC activities and
+operations.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Restrictions
+External, third-party, or commercial use, copying, modification, distribution,
+sublicensing, hosting-as-a-service, or resale of the Software by any person or
+organization not authorized by AIESEC is strictly prohibited without the prior
+written permission of AIESEC International Inc.
 
+3. Attribution & Notice
+Any permitted copy, modification, or internal deployment must retain this
+license and copyright notice.
+
+4. Trademarks
+This license does not grant permission to use the trade names, trademarks,
+service marks, or logos of AIESEC or AIESEC International Inc., except as
+permitted under official AIESEC brand guidelines.
+
+5. Disclaimer of Warranty & Limitation of Liability
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.

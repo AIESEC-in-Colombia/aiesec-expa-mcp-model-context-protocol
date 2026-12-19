@@ -2,11 +2,17 @@ import { describe, expect, it, vi } from 'vitest';
 import { RemoteTokenProvider } from '../../src/auth/remote-token-provider.js';
 
 describe('RemoteTokenProvider', () => {
-  it('fetches, caches, and force-refreshes token from remote endpoint', async () => {
+  it('throws on empty endpoint', () => {
+    expect(() => new RemoteTokenProvider({ endpoint: '' })).toThrow();
+  });
+
+  it('fetches, caches, invalidates, and force-refreshes token from remote endpoint', async () => {
     const fetchFn = vi
       .fn()
       .mockResolvedValueOnce(new Response(JSON.stringify({ bearer_token: 'Bearer remote-1' }), { status: 200 }))
-      .mockResolvedValueOnce(new Response(JSON.stringify({ access_token: 'remote-2' }), { status: 200 }));
+      .mockResolvedValueOnce(new Response(JSON.stringify({ access_token: 'remote-2' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response('error', { status: 500 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({}), { status: 200 }));
 
     const provider = new RemoteTokenProvider({
       endpoint: 'https://n8n.example.com/webhook/getAuthToken',
@@ -23,5 +29,9 @@ describe('RemoteTokenProvider', () => {
 
     expect(await provider.getToken({ forceRefresh: true })).toBe('remote-2');
     expect(fetchFn).toHaveBeenCalledTimes(2);
+
+    provider.invalidate();
+    await expect(provider.getToken()).rejects.toThrow(/HTTP 500/);
+    await expect(provider.getToken()).rejects.toThrow(/empty token/);
   });
 });

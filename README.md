@@ -4,7 +4,13 @@
 
 🇺🇸 **English** · 🇪🇸 [Español](docs/translations/README.es.md) · 🇧🇷 [Português](docs/translations/README.pt.md) · 🇫🇷 [Français](docs/translations/README.fr.md)
 
-**Created by AIESECers, for AIESECers.** A lightweight, harness-agnostic **Model Context Protocol** server for AIESEC's **EXPA & GIS** ecosystem (`gis-api.aiesec.org/graphql` and `analytics.api.aiesec.org/v2`).
+**Talk to your AIESEC EXPA data easily.** Created by AIESECers, for AIESECers: a simple, harness-agnostic **Model Context Protocol** server for AIESEC's **EXPA & GIS** ecosystem (`gis-api.aiesec.org/graphql` and `analytics.api.aiesec.org/v2`).
+
+### Why Use This?
+- **Ask questions in plain language:** Pull signups, applications, approvals, opportunities, and analytics without exporting CSVs or clicking through 10 filters.
+- **Works with your AI tool:** Plug into Antigravity, Claude Desktop, Cursor, VS Code, or n8n.
+- **Safe by default:** Read-only out of the box (`EXPA_ALLOW_MUTATIONS=false`), no passwords stored, and uses your own EXPA permissions.
+- **Built for any entity worldwide:** MC or LC, Colombia or anywhere in the global AIESEC network.
 
 - **5-Tool Minimal Surface** (adapted from Cloudflare's *Code Mode* `search` + `execute` pattern): discover schemas with `expa_schema`, execute queries with `expa_query`, run guarded mutations with `expa_mutate` (`EXPA_ALLOW_MUTATIONS=false` by default), plus `expa_me` and `expa_analytics`.
 - **4 Auth Adapters** (zero Playwright): **Interactive Browser Popup** (`popup`), **OAuth 2.0 PKCE** (`oauth`), **Static Token** (`token`), and **Remote Token Endpoint** (`remote`).
@@ -82,9 +88,9 @@ pnpm typecheck && pnpm lint && pnpm test:coverage && pnpm build
 **Created by AIESECers, for AIESECers** — made with 💛💙❤️ from Colombia 🇨🇴 to all AIESECers in the world.
 
 - **Sergio Julian Zona Moreno** — Creator & Maintainer
-  - GitHub: [@SergioZona](https://github.com/SergioZona)
-  - LinkedIn: [Sergio Julian Zona Moreno](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
+  — GitHub: [@SergioZona](https://github.com/SergioZona)
+  — LinkedIn: [Sergio Julian Zona Moreno](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
 
 ## License
 
-MIT — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (all rights belong to AIESEC International). See [LICENSE](LICENSE).
+**AIESEC Internal Source-Available License** — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)**. Free for AIESEC entities and AIESECers to use, modify, and contribute for official AIESEC activities; external/commercial reuse is not permitted without written permission. See [LICENSE](LICENSE).

@@ -1,10 +1,10 @@
 {
   "name": "@aiesec-co/aiesec-expa-mcp-model-context-protocol",
   "version": "0.1.1",
-  "description": "Model Context Protocol (MCP) server for AIESEC EXPA & GIS APIs — supports static token and automated Playwright login adapters, stdio and Streamable HTTP transports.",
+  "description": "Talk to your AIESEC EXPA data easily — Model Context Protocol (MCP) server for GIS GraphQL & Analytics APIs. Built by AIESECers, for AIESECers.",
   "type": "module",
   "packageManager": "pnpm@11.5.0",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "https://github.com/AIESEC-in-Colombia/aiesec-expa-mcp-model-context-protocol.git"
@@ -12,11 +12,14 @@
   "homepage": "https://github.com/AIESEC-in-Colombia/aiesec-expa-mcp-model-context-protocol#readme",
   "keywords": [
     "aiesec",
+    "analytics",
+    "colombia",
     "expa",
     "gis",
+    "graphql",
     "mcp",
     "model-context-protocol",
-    "graphql"
+    "typescript"
   ],
   "bin": {
     "aiesec-expa-mcp-model-context-protocol": "./dist/cli.js",
@@ -31,6 +34,10 @@
   "files": [
     "dist",
     "plugin",
+    "docs/api-reference.md",
+    "docs/glossary.md",
+    "docs/im-knowledge-base.md",
+    "docs/resource-center.md",
     "README.md",
     "LICENSE"
   ],
