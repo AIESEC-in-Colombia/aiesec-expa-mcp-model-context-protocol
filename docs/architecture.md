@@ -1,20 +1,64 @@
-# Architecture
+# Architecture & Design Patterns
 
-## Overview
+`aiesec-expa-mcp-model-context-protocol` follows a modular **Ports & Adapters** design paired with **classic design patterns** and **Cloudflare's lean MCP tool-surface** approach (5 composable tools covering all EXPA modules).
 
-`aiesec-expa-mcp-model-context-protocol` follows a **Ports & Adapters** design:
+```mermaid
+flowchart LR
+  Client["AI Client / Harness\n(Antigravity, Claude, Cursor, n8n)"]
+  subgraph Transports["Transports (src/transports/)"]
+    Stdio["stdio.ts\n(Local Server)"]
+    Http["http.ts\n(Streamable HTTP / Docker)"]
+  end
+  subgraph Tools["Command + Decorator (src/tools/)"]
+    Reg["registerExpaTools()\nexpa_me | expa_schema | expa_query\nexpa_analytics | expa_mutate"]
+  end
+  Facade["Facade (src/core/)\nExpaFacade\n(schema + read/write guards)"]
+  subgraph Adapters["Adapters (src/clients/)"]
+    GQL["ExpaGraphQLClient\ngis-api.aiesec.org/graphql"]
+    Rest["ExpaAnalyticsClient\nanalytics.api.aiesec.org/v2"]
+  end
+  subgraph Auth["Strategy + Factory (src/auth/)"]
+    Factory["createTokenProvider()"]
+    Static["StaticTokenProvider"]
+    OAuth["OAuth2TokenProvider (PKCE)"]
+    Popup["InteractivePopupTokenProvider"]
+    Remote["RemoteTokenProvider"]
+  end
 
-1. **Auth Port (`TokenProvider`):**
-   - `StaticTokenProvider`: wraps `EXPA_TOKEN` / `EXPA_ACCESS_TOKEN`, normalizing optional `Bearer ` prefixes.
-   - `OAuth2TokenProvider`: standard OAuth 2.0 Authorization Code + PKCE (`S256`) with `127.0.0.1` loopback callback, `0600` cache, and `refresh_token` support.
-   - `InteractivePopupTokenProvider`: zero-config `127.0.0.1` loopback helper that opens the user's real browser to sign in on `expa.aiesec.org` (Google / Email / OTP), validates via `currentPerson`, and caches (`0600`).
-   - `RemoteTokenProvider`: fetches and caches tokens from an external HTTP endpoint (`EXPA_TOKEN_ENDPOINT`).
-2. **API Clients (`src/clients/`):**
-   - `ExpaGraphQLClient`: posts to `https://gis-api.aiesec.org/graphql` with `Authorization: <token>`. Automatically invalidates and retries once on `401/403` when using a refreshable `TokenProvider`.
-   - `ExpaAnalyticsClient`: queries `https://analytics.api.aiesec.org/v2/applications/analyze.json` with `access_token`, `start_date`, `end_date`, and `performance_v3[office_id]`.
-3. **MCP Server & Tools (`src/server.ts`, `src/tools/`):**
-   - Registers read tools and (unless `EXPA_READ_ONLY=true`) write tools.
-   - Write tools enforce `EXPA_ALLOW_MUTATIONS=true` at execution time.
-4. **Transports (`src/transports/`):**
-   - `stdio.ts`: `StdioServerTransport` (all diagnostics logged to `stderr`).
-   - `http.ts`: `StreamableHTTPServerTransport` at `/mcp` + `GET /healthz`.
+  Client --> Stdio --> Reg
+  Client --> Http --> Reg
+  Reg --> Facade
+  Facade --> GQL
+  Facade --> Rest
+  GQL --> Factory
+  Rest --> Factory
+  Factory --> Static
+  Factory --> OAuth
+  Factory --> Popup
+  Factory --> Remote
+```
+
+## Design Patterns Applied
+
+| Pattern | Location | Purpose |
+| :--- | :--- | :--- |
+| **Strategy** | `src/auth/` | Swappable `TokenProvider` implementations (`static`, `oauth`, `popup`, `remote`) with a common interface |
+| **Factory Method** | `src/auth/create-token-provider.ts` | Instantiates the right `TokenProvider` from `EXPA_AUTH_MODE` and env vars |
+| **Adapter** | `src/clients/` | Normalizes EXPA's GraphQL (`POST /graphql`) and REST (`GET /v2/applications/analyze.json`) APIs, error shapes, and single 401/403 retry |
+| **Facade** | `src/core/expa-facade.ts` | Exposes one cohesive interface over both EXPA APIs with operation validation and mutation guards |
+| **Command + Decorator** | `src/tools/register-tools.ts` | Wraps each of the 5 tool handlers in `executeCommand` for uniform JSON serialization and error formatting |
+
+## Folder Structure
+
+```text
+src/
+├── auth/        # Strategy + Factory: static, oauth (PKCE), popup, remote, token cache
+├── clients/     # Adapters: GraphQL & Analytics v2 clients
+├── core/        # Facade: ExpaFacade (read/write guards & schema discovery)
+├── tools/       # Command + Decorator: 5 lean MCP tools
+├── transports/  # stdio (local) and Streamable HTTP (Docker/remote)
+├── config.ts    # Env & CLI flag loader
+├── server.ts    # McpServer composition root
+├── index.ts     # Library exports
+└── cli.ts       # CLI entrypoint (`aiesec-expa-mcp`, `aiesec-expa-mcp login`)
+```

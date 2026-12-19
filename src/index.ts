@@ -20,6 +20,7 @@ export {
   isSubscriptionOperation,
 } from './clients/expa-graphql-client.js';
 export { ExpaAnalyticsClient } from './clients/expa-analytics-client.js';
+export { ExpaFacade, type ExpaFacadeDeps } from './core/expa-facade.js';
 export { createExpaMcpServer, type CreateExpaMcpServerDeps } from './server.js';
 export { startStdioTransport } from './transports/stdio.js';
 export { createHttpMcpServer, startHttpTransport, type HttpServerHandle } from './transports/http.js';
