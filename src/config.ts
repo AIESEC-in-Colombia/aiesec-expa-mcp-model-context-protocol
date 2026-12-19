@@ -64,6 +64,14 @@ function parseAuthMode(value: string | undefined): AuthMode {
   return 'auto';
 }
 
+export function stripTrailingSlashes(value: string): string {
+  let result = value;
+  while (result.endsWith('/')) {
+    result = result.slice(0, -1);
+  }
+  return result;
+}
+
 function parseTransport(value: string | undefined): TransportMode {
   const normalized = value?.trim().toLowerCase();
   if (normalized === 'http') return 'http';
@@ -95,7 +103,7 @@ export function loadConfig(
       : defaultCachePath,
     validateCachedToken: parseBoolean(env.EXPA_VALIDATE_CACHED_TOKEN, true),
     graphqlUrl: env.EXPA_GRAPHQL_URL?.trim() || 'https://gis-api.aiesec.org/graphql',
-    analyticsUrl: (env.EXPA_ANALYTICS_URL?.trim() || 'https://analytics.api.aiesec.org/v2').replace(/\/+$/, ''),
+    analyticsUrl: stripTrailingSlashes(env.EXPA_ANALYTICS_URL?.trim() || 'https://analytics.api.aiesec.org/v2'),
     readOnly: parseBoolean(env.EXPA_READ_ONLY, false),
     allowMutations: parseBoolean(env.EXPA_ALLOW_MUTATIONS, false),
     transport: parseTransport(env.EXPA_TRANSPORT),

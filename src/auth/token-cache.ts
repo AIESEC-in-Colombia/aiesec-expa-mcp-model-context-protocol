@@ -60,16 +60,17 @@ export function clearTokenCache(cachePath: string | undefined): void {
 export function defaultOpenSystemBrowser(url: string): void {
   try {
     if (process.platform === 'win32') {
-      const child = spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' });
+      const cmdPath = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'cmd.exe');
+      const child = spawn(cmdPath, ['/c', 'start', '', url], { detached: true, stdio: 'ignore' });
       child.unref();
       return;
     }
     if (process.platform === 'darwin') {
-      const child = spawn('open', [url], { detached: true, stdio: 'ignore' });
+      const child = spawn('/usr/bin/open', [url], { detached: true, stdio: 'ignore' });
       child.unref();
       return;
     }
-    const child = spawn('xdg-open', [url], { detached: true, stdio: 'ignore' });
+    const child = spawn('/usr/bin/xdg-open', [url], { detached: true, stdio: 'ignore' });
     child.unref();
   } catch {
     // If browser launch fails, URL is still logged to stderr

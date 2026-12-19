@@ -1,15 +1,17 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
+import {
+  CONTACT_DETAIL_FIELDS,
+  OPPORTUNITY_CORE_FIELDS,
+  PAGING_FIELDS,
+  PERSON_ATTRIBUTION_FIELDS,
+} from './graphql-fragments.js';
 import { errorResult, jsonResult, type ToolContext } from './tool-helpers.js';
 
 const SEARCH_APPLICATIONS_QUERY = `
   query SearchOpportunityApplications($page: Int, $perPage: Int, $filters: ApplicationFilter) {
     allOpportunityApplication(page: $page, per_page: $perPage, filters: $filters) {
-      paging {
-        total_items
-        total_pages
-        current_page
-      }
+      ${PAGING_FIELDS}
       data {
         id
         status
@@ -24,33 +26,11 @@ const SEARCH_APPLICATIONS_QUERY = `
           full_name
           email
           created_at
-          contact_detail {
-            phone
-            country_code
-          }
-          lc_alignment {
-            id
-            keywords
-          }
-          latest_academic {
-            organisation_name
-          }
+          ${CONTACT_DETAIL_FIELDS}
+          ${PERSON_ATTRIBUTION_FIELDS}
         }
         opportunity {
-          id
-          title
-          programme {
-            id
-            short_name
-          }
-          host_lc {
-            id
-            name
-          }
-          home_mc {
-            id
-            name
-          }
+          ${OPPORTUNITY_CORE_FIELDS}
         }
       }
     }
@@ -76,26 +56,10 @@ const GET_APPLICATION_QUERY = `
           id
           name
         }
-        contact_detail {
-          phone
-          country_code
-        }
+        ${CONTACT_DETAIL_FIELDS}
       }
       opportunity {
-        id
-        title
-        programme {
-          id
-          short_name
-        }
-        host_lc {
-          id
-          name
-        }
-        home_mc {
-          id
-          name
-        }
+        ${OPPORTUNITY_CORE_FIELDS}
       }
     }
   }

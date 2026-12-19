@@ -20,8 +20,9 @@ function isAuthorized(req: http.IncomingMessage, expectedToken?: string): boolea
   if (!expectedToken) return true;
   const auth = req.headers.authorization;
   if (!auth) return false;
-  const match = /^Bearer\s+(.+)$/i.exec(auth.trim());
-  return Boolean(match && match[1] === expectedToken);
+  const trimmed = auth.trim();
+  if (!trimmed.toLowerCase().startsWith('bearer ')) return false;
+  return trimmed.slice(7).trim() === expectedToken;
 }
 
 export function createHttpMcpServer(deps: {

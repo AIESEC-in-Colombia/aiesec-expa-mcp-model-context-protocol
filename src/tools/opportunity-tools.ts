@@ -1,35 +1,19 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
+import { OPPORTUNITY_CORE_FIELDS, PAGING_FIELDS } from './graphql-fragments.js';
 import { errorResult, jsonResult, type ToolContext } from './tool-helpers.js';
 
 const SEARCH_OPPORTUNITIES_QUERY = `
   query SearchOpportunities($page: Int, $perPage: Int, $filters: OpportunityFilter, $q: String) {
     allOpportunity(page: $page, per_page: $perPage, filters: $filters, q: $q) {
-      paging {
-        total_items
-        total_pages
-        current_page
-      }
+      ${PAGING_FIELDS}
       data {
-        id
-        title
+        ${OPPORTUNITY_CORE_FIELDS}
         status
         location
         applications_close_date
         earliest_start_date
         latest_end_date
-        programme {
-          id
-          short_name
-        }
-        host_lc {
-          id
-          name
-        }
-        home_mc {
-          id
-          name
-        }
         branch {
           company {
             id
@@ -44,8 +28,7 @@ const SEARCH_OPPORTUNITIES_QUERY = `
 const GET_OPPORTUNITY_QUERY = `
   query GetOpportunity($id: ID!) {
     getOpportunity(id: $id) {
-      id
-      title
+      ${OPPORTUNITY_CORE_FIELDS}
       description
       status
       location
@@ -56,18 +39,6 @@ const GET_OPPORTUNITY_QUERY = `
         id
         title
         status
-      }
-      programme {
-        id
-        short_name
-      }
-      host_lc {
-        id
-        name
-      }
-      home_mc {
-        id
-        name
       }
       branch {
         company {

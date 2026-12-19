@@ -1,15 +1,17 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
+import {
+  CONTACT_DETAIL_FIELDS,
+  PAGING_FIELDS,
+  PERSON_ATTRIBUTION_FIELDS,
+  PROGRAMME_FIELDS,
+} from './graphql-fragments.js';
 import { errorResult, jsonResult, type ToolContext } from './tool-helpers.js';
 
 const SEARCH_PEOPLE_QUERY = `
   query SearchPeople($page: Int, $perPage: Int, $filters: PeopleFilter, $q: String, $sort: String) {
     people(page: $page, per_page: $perPage, filters: $filters, q: $q, sort: $sort) {
-      paging {
-        total_items
-        total_pages
-        current_page
-      }
+      ${PAGING_FIELDS}
       data {
         id
         full_name
@@ -25,17 +27,8 @@ const SEARCH_PEOPLE_QUERY = `
           id
           name
         }
-        contact_detail {
-          phone
-          country_code
-        }
-        lc_alignment {
-          id
-          keywords
-        }
-        latest_academic {
-          organisation_name
-        }
+        ${CONTACT_DETAIL_FIELDS}
+        ${PERSON_ATTRIBUTION_FIELDS}
       }
     }
   }
@@ -59,17 +52,8 @@ const GET_PERSON_QUERY = `
         id
         name
       }
-      contact_detail {
-        phone
-        country_code
-      }
-      lc_alignment {
-        id
-        keywords
-      }
-      latest_academic {
-        organisation_name
-      }
+      ${CONTACT_DETAIL_FIELDS}
+      ${PERSON_ATTRIBUTION_FIELDS}
     }
   }
 `;
@@ -77,11 +61,7 @@ const GET_PERSON_QUERY = `
 const GET_PERSON_APPLICATIONS_QUERY = `
   query GetPersonApplications($id: ID!, $page: Int, $perPage: Int) {
     personApplications(id: $id, page: $page, per_page: $perPage) {
-      paging {
-        total_items
-        total_pages
-        current_page
-      }
+      ${PAGING_FIELDS}
       data {
         id
         status
@@ -92,10 +72,7 @@ const GET_PERSON_APPLICATIONS_QUERY = `
         opportunity {
           id
           title
-          programme {
-            id
-            short_name
-          }
+          ${PROGRAMME_FIELDS}
           host_lc {
             id
             name

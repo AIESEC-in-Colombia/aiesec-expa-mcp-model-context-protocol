@@ -1,4 +1,5 @@
 import { normalizeToken, type TokenProvider } from '../auth/token-provider.js';
+import { stripTrailingSlashes } from '../config.js';
 import { ExpaApiError, type FetchLike } from './expa-graphql-client.js';
 
 export interface ExpaAnalyticsClientOptions {
@@ -19,7 +20,7 @@ export class ExpaAnalyticsClient {
   private readonly fetchFn: FetchLike;
 
   constructor(options: ExpaAnalyticsClientOptions) {
-    this.analyticsUrl = options.analyticsUrl.replace(/\/+$/, '');
+    this.analyticsUrl = stripTrailingSlashes(options.analyticsUrl);
     this.tokenProvider = options.tokenProvider;
     this.fetchFn = options.fetchFn ?? fetch;
   }
