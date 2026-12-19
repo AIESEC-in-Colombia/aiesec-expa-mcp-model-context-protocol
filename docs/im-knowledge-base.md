@@ -41,6 +41,7 @@ A curated directory of official URLs, tools, portals, developer guides, and API 
 ## 3. AIESEC IM Hub & Official Developer Guides
 
 - **AIESEC IM Hub:** https://www.hub.aiesec.org/im-hub
+- **EXPA Resource Center & Global Data Files:** [docs/resource-center.md](resource-center.md) *(monthly CSV archive 2021–2026)*
 - **AIESEC Functional Hub:** https://www.hub.aiesec.org/functional-hub
 - **AIESEC Developer Guides (`12. Dev guides` / `aies.ec/developer-guides`):** https://drive.google.com/drive/folders/14ZH1P1pKBCrfN6r3HAlHX2e4twl-UT70?usp=drive_link
 

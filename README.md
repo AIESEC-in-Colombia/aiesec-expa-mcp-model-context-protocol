@@ -50,6 +50,7 @@ docker compose up -d
 
 - [API Reference](docs/api-reference.md) — endpoints, staging URLs, live EXPA modules, filters, and IDs
 - [IM & Developer Knowledge Base](docs/im-knowledge-base.md) — curated directory of IM Hub, OAuth, dev guides, and EXPA links
+- [Resource Center & Global Data Files](docs/resource-center.md) — monthly bulk CSV archive (2021–2026) and EXPA Resource Center directory
 - [Architecture & Design Patterns](docs/architecture.md) — diagram, Strategy/Factory/Adapter/Facade/Command patterns, folder structure
 
 ## Development (`pnpm`)
