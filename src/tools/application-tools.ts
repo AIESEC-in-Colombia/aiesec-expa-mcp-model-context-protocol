@@ -6,7 +6,7 @@ import {
   PAGING_FIELDS,
   PERSON_ATTRIBUTION_FIELDS,
 } from './graphql-fragments.js';
-import { errorResult, jsonResult, type ToolContext } from './tool-helpers.js';
+import { errorResult, jsonResult, registerGetByIdTool, type ToolContext } from './tool-helpers.js';
 
 const SEARCH_APPLICATIONS_QUERY = `
   query SearchOpportunityApplications($page: Int, $perPage: Int, $filters: ApplicationFilter) {
@@ -115,24 +115,10 @@ export function registerApplicationTools(server: McpServer, ctx: ToolContext): v
     },
   );
 
-  server.tool(
-    'expa_get_application',
-    'Get full details for a specific EXPA opportunity application by ID.',
-    {
-      id: z.union([z.string(), z.number()]).describe('EXPA OpportunityApplication ID.'),
-    },
-    { readOnlyHint: true, openWorldHint: true },
-    async ({ id }) => {
-      try {
-        const data = await ctx.graphqlClient.execute(
-          GET_APPLICATION_QUERY,
-          { id: String(id) },
-          { tokenOverride: ctx.getTokenOverride?.() },
-        );
-        return jsonResult(data);
-      } catch (err) {
-        return errorResult(err);
-      }
-    },
-  );
+  registerGetByIdTool(server, ctx, {
+    name: 'expa_get_application',
+    description: 'Get full details for a specific EXPA opportunity application by ID.',
+    idDescription: 'EXPA OpportunityApplication ID.',
+    query: GET_APPLICATION_QUERY,
+  });
 }

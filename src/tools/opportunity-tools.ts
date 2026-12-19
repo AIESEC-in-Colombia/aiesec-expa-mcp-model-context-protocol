@@ -1,7 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { OPPORTUNITY_CORE_FIELDS, PAGING_FIELDS } from './graphql-fragments.js';
-import { errorResult, jsonResult, type ToolContext } from './tool-helpers.js';
+import { errorResult, jsonResult, registerGetByIdTool, type ToolContext } from './tool-helpers.js';
 
 const SEARCH_OPPORTUNITIES_QUERY = `
   query SearchOpportunities($page: Int, $perPage: Int, $filters: OpportunityFilter, $q: String) {
@@ -89,24 +89,10 @@ export function registerOpportunityTools(server: McpServer, ctx: ToolContext): v
     },
   );
 
-  server.tool(
-    'expa_get_opportunity',
-    'Get full details for a specific EXPA opportunity by ID.',
-    {
-      id: z.union([z.string(), z.number()]).describe('EXPA Opportunity ID.'),
-    },
-    { readOnlyHint: true, openWorldHint: true },
-    async ({ id }) => {
-      try {
-        const data = await ctx.graphqlClient.execute(
-          GET_OPPORTUNITY_QUERY,
-          { id: String(id) },
-          { tokenOverride: ctx.getTokenOverride?.() },
-        );
-        return jsonResult(data);
-      } catch (err) {
-        return errorResult(err);
-      }
-    },
-  );
+  registerGetByIdTool(server, ctx, {
+    name: 'expa_get_opportunity',
+    description: 'Get full details for a specific EXPA opportunity by ID.',
+    idDescription: 'EXPA Opportunity ID.',
+    query: GET_OPPORTUNITY_QUERY,
+  });
 }

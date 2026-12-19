@@ -1,3 +1,5 @@
+import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { z } from 'zod';
 import type { ExpaMcpConfig } from '../config.js';
 import type { ExpaAnalyticsClient } from '../clients/expa-analytics-client.js';
 import type { ExpaGraphQLClient } from '../clients/expa-graphql-client.js';
@@ -39,4 +41,36 @@ export function assertMutationsAllowed(config: ExpaMcpConfig): void {
       'Write operations are disabled. Set EXPA_ALLOW_MUTATIONS=true (and EXPA_READ_ONLY=false) to enable EXPA mutations.',
     );
   }
+}
+
+export function registerGetByIdTool(
+  server: McpServer,
+  ctx: ToolContext,
+  opts: {
+    name: string;
+    description: string;
+    idDescription: string;
+    query: string;
+  },
+): void {
+  server.tool(
+    opts.name,
+    opts.description,
+    {
+      id: z.union([z.string(), z.number()]).describe(opts.idDescription),
+    },
+    { readOnlyHint: true, openWorldHint: true },
+    async ({ id }) => {
+      try {
+        const data = await ctx.graphqlClient.execute(
+          opts.query,
+          { id: String(id) },
+          { tokenOverride: ctx.getTokenOverride?.() },
+        );
+        return jsonResult(data);
+      } catch (err) {
+        return errorResult(err);
+      }
+    },
+  );
 }

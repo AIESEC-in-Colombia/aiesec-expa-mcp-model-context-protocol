@@ -6,7 +6,7 @@ import {
   PERSON_ATTRIBUTION_FIELDS,
   PROGRAMME_FIELDS,
 } from './graphql-fragments.js';
-import { errorResult, jsonResult, type ToolContext } from './tool-helpers.js';
+import { errorResult, jsonResult, registerGetByIdTool, type ToolContext } from './tool-helpers.js';
 
 const SEARCH_PEOPLE_QUERY = `
   query SearchPeople($page: Int, $perPage: Int, $filters: PeopleFilter, $q: String, $sort: String) {
@@ -130,26 +130,12 @@ export function registerPeopleTools(server: McpServer, ctx: ToolContext): void {
     },
   );
 
-  server.tool(
-    'expa_get_person',
-    'Get full profile details for a specific EXPA person by ID.',
-    {
-      id: z.union([z.string(), z.number()]).describe('EXPA Person ID.'),
-    },
-    { readOnlyHint: true, openWorldHint: true },
-    async ({ id }) => {
-      try {
-        const data = await ctx.graphqlClient.execute(
-          GET_PERSON_QUERY,
-          { id: String(id) },
-          { tokenOverride: ctx.getTokenOverride?.() },
-        );
-        return jsonResult(data);
-      } catch (err) {
-        return errorResult(err);
-      }
-    },
-  );
+  registerGetByIdTool(server, ctx, {
+    name: 'expa_get_person',
+    description: 'Get full profile details for a specific EXPA person by ID.',
+    idDescription: 'EXPA Person ID.',
+    query: GET_PERSON_QUERY,
+  });
 
   server.tool(
     'expa_get_person_applications',
