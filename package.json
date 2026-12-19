@@ -34,6 +34,10 @@
   "files": [
     "dist",
     "plugin",
+    "docs/api-reference.md",
+    "docs/glossary.md",
+    "docs/im-knowledge-base.md",
+    "docs/resource-center.md",
     "README.md",
     "LICENSE"
   ],
