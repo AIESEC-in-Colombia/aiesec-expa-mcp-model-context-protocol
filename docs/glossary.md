@@ -1,4 +1,4 @@
-﻿# Glossary
+# Glossary
 
 A shared reference for both **AIESEC domain acronyms** and **AI / Model Context Protocol (MCP) engineering terms** used in this repository.
 

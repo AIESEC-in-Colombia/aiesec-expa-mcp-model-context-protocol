@@ -1,4 +1,4 @@
-﻿# Servidor Model Context Protocol para AIESEC EXPA
+# Servidor Model Context Protocol para AIESEC EXPA
 
 > **Nota de terminologia:** Na AIESEC, **MCP** significa *Member Committee President*. Aqui, **Model Context Protocol** é o padrão aberto para integrar ferramentas a agentes de IA ([modelcontextprotocol.io](https://modelcontextprotocol.io)). Ambos os termos estão no nome do repositório para evitar confusão.
 

@@ -1,4 +1,4 @@
-﻿# AIESEC IM & Developer Knowledge Base Directory
+# AIESEC IM & Developer Knowledge Base Directory
 
 A curated directory of official URLs, tools, portals, developer guides, and API resources found across **AIESEC IM Hub** (`hub.aiesec.org/im-hub`) and **EXPA** (`expa.aiesec.org` / `www.expa-v4.aiesec.org`).
 

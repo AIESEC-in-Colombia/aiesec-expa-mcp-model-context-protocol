@@ -1,4 +1,4 @@
-﻿# EXPA Resource Center & Global Data Files Directory
+# EXPA Resource Center & Global Data Files Directory
 
 A structured directory of the **EXPA Resource Center** (`https://expa.aiesec.org/resource-center`), highlighting the **active Global Data Files archive** (useful whenever you need historical bulk data without hitting the API) and key archival IM / API / operational pages.
 

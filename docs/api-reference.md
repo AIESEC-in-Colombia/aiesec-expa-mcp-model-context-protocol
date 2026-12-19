@@ -1,4 +1,4 @@
-﻿# AIESEC EXPA & GIS API Reference
+# AIESEC EXPA & GIS API Reference
 
 This document maps what each AIESEC API provides, how authentication works, the modules discovered via live exploration of EXPA v3 (`expa.aiesec.org`) and v4 (`www.expa-v4.aiesec.org`), and official references from the **AIESEC IM Hub**.
 
