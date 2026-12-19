@@ -9,7 +9,7 @@ export function registerGraphqlTools(server: McpServer, ctx: ToolContext): void 
     'Execute a read-only GraphQL query against gis-api.aiesec.org/graphql. Rejects mutations and subscriptions.',
     {
       query: z.string().min(1).describe('GraphQL query document.'),
-      variables: z.record(z.unknown()).optional().describe('Optional GraphQL variables object.'),
+      variables: z.record(z.string(), z.unknown()).optional().describe('Optional GraphQL variables object.'),
     },
     { readOnlyHint: true, openWorldHint: true },
     async ({ query, variables }) => {

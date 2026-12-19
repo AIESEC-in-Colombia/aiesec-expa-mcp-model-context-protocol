@@ -39,7 +39,7 @@ export function registerWriteTools(server: McpServer, ctx: ToolContext): void {
     'Update fields on an EXPA person record. Requires EXPA_ALLOW_MUTATIONS=true.',
     {
       id: z.union([z.string(), z.number()]).describe('EXPA Person ID.'),
-      person: z.record(z.unknown()).describe('PersonInput fields to update.'),
+      person: z.record(z.string(), z.unknown()).describe('PersonInput fields to update.'),
     },
     { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
     async ({ id, person }) => {
@@ -109,7 +109,7 @@ export function registerWriteTools(server: McpServer, ctx: ToolContext): void {
     'Execute a GraphQL mutation against gis-api.aiesec.org/graphql. Requires EXPA_ALLOW_MUTATIONS=true.',
     {
       mutation: z.string().min(1).describe('GraphQL mutation document.'),
-      variables: z.record(z.unknown()).optional().describe('Optional GraphQL variables object.'),
+      variables: z.record(z.string(), z.unknown()).optional().describe('Optional GraphQL variables object.'),
     },
     { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
     async ({ mutation, variables }) => {
