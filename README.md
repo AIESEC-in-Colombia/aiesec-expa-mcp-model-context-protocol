@@ -31,7 +31,7 @@ Your AI assistant will install what's needed and walk you through signing in wit
 
 ## Manual Quick Start (2 Options)
 
-### Option 1: Local Server (`stdio` - Antigravity, Claude Desktop, Cursor, VS Code)
+### Option 1: Local Server (`stdio` — Antigravity, Claude Desktop, Cursor, VS Code)
 
 Add this to your client's MCP config:
 
@@ -54,7 +54,7 @@ Add this to your client's MCP config:
 - Or pass `"EXPA_TOKEN": "your-expa-v4-aiesec_token"` directly.
 - Or run `npx -y @aiesec-co/aiesec-expa-mcp-model-context-protocol login` anytime to refresh your local session.
 
-### Option 2: Docker Server (Streamable HTTP - Dokploy, n8n, Remote Clients)
+### Option 2: Docker Server (Streamable HTTP — Dokploy, n8n, Remote Clients)
 
 ```bash
 docker compose up -d
@@ -68,11 +68,11 @@ docker compose up -d
 
 ## Documentation
 
-- [API Reference](docs/api-reference.md) - endpoints, staging URLs, live EXPA modules, filters, and IDs
-- [IM & Developer Knowledge Base](docs/im-knowledge-base.md) - curated directory of IM Hub, OAuth, dev guides, and EXPA links
-- [Resource Center & Global Data Files](docs/resource-center.md) - monthly bulk CSV archive (2021–2026) and EXPA Resource Center directory
-- [Architecture & Design Patterns](docs/architecture.md) - diagram, Strategy/Factory/Adapter/Facade/Command patterns, folder structure
-- [Glossary](docs/glossary.md) - AIESEC acronyms, EXPA statuses, MCP concepts, and Cloudflare Code Mode explained
+- [API Reference](docs/api-reference.md) — endpoints, staging URLs, live EXPA modules, filters, and IDs
+- [IM & Developer Knowledge Base](docs/im-knowledge-base.md) — curated directory of IM Hub, OAuth, dev guides, and EXPA links
+- [Resource Center & Global Data Files](docs/resource-center.md) — monthly bulk CSV archive (2021–2026) and EXPA Resource Center directory
+- [Architecture & Design Patterns](docs/architecture.md) — diagram, Strategy/Factory/Adapter/Facade/Command patterns, folder structure
+- [Glossary](docs/glossary.md) — AIESEC acronyms, EXPA statuses, MCP concepts, and Cloudflare Code Mode explained
 
 ## Development (`pnpm`)
 
@@ -85,12 +85,12 @@ pnpm typecheck && pnpm lint && pnpm test:coverage && pnpm build
 
 ## Creator & Contributor
 
-**Created by AIESECers, for AIESECers** - made with 💛💙❤️ from Colombia 🇨🇴 to all AIESECers in the world.
+**Created by AIESECers, for AIESECers** — made with 💛💙❤️ from Colombia 🇨🇴 to all AIESECers in the world.
 
-- **Sergio Julian Zona Moreno** - Creator & Maintainer
-  - GitHub: [@SergioZona](https://github.com/SergioZona)
-  - LinkedIn: [Sergio Julian Zona Moreno](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
+- **Sergio Julian Zona Moreno** — Creator & Maintainer
+  — GitHub: [@SergioZona](https://github.com/SergioZona)
+  — LinkedIn: [Sergio Julian Zona Moreno](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
 
 ## License
 
-MIT - Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (all rights belong to AIESEC International). See [LICENSE](LICENSE).
+**AIESEC Internal Source-Available License** — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)**. Free for AIESEC entities and AIESECers to use, modify, and contribute for official AIESEC activities; external/commercial reuse is not permitted without written permission. See [LICENSE](LICENSE).

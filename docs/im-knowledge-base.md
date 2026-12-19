@@ -11,13 +11,13 @@ A curated directory of official URLs, tools, portals, developer guides, and API 
 | Platform | Production URL | Staging URL |
 | :--- | :--- | :--- |
 | **EXPA (v3)** | https://expa.aiesec.org | https://expa-staging.aiesec.org |
-| **EXPA (v4 - Next.js)** | https://www.expa-v4.aiesec.org | - |
+| **EXPA (v4 — Next.js)** | https://www.expa-v4.aiesec.org | — |
 | **Youth Opportunities Portal (YOP)** | https://aiesec.org | https://staging.aiesec.org |
 | **Partners Portal (POP)** | https://partners.aiesec.org | https://pop-staging.aiesec.org |
 | **Auth / SSO Server** | https://auth.aiesec.org | https://auth-staging.aiesec.org |
 | **GIS GraphQL API** | https://gis-api.aiesec.org/graphql | https://staging-jruby.aiesec.org/graphql |
-| **Analytics REST API v2** | https://analytics.api.aiesec.org/v2/applications/analyze.json | - |
-| **EXPA Latest Updates CDN** | https://cdn-expa.aiesec.org/expa-latest-updates.json | - |
+| **Analytics REST API v2** | https://analytics.api.aiesec.org/v2/applications/analyze.json | — |
+| **EXPA Latest Updates CDN** | https://cdn-expa.aiesec.org/expa-latest-updates.json | — |
 
 *(To request staging access: create an account on `https://staging.aiesec.org` and email `vpis@ai.aiesec.org`.)*
 

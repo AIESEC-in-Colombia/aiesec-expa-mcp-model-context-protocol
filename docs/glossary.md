@@ -8,13 +8,13 @@ A shared reference for both **AIESEC domain acronyms** and **AI / Model Context 
 
 | Term | Meaning |
 | :--- | :--- |
-| **EXPA** | *Experience Portal for AIESEC* - internal CRM & operations platform (`expa.aiesec.org` v3, `www.expa-v4.aiesec.org` v4). |
-| **GIS** | *Global Information System* - AIESEC's core backend (`gis-api.aiesec.org/graphql`). |
-| **YOP** | *Youth Opportunities Portal* - public candidate portal (`aiesec.org`). |
-| **POP** | *Partners Opportunities Portal* - partner/organization portal (`partners.aiesec.org`). |
-| **MC** | *Member Committee* - national board/entity (e.g., MC Colombia = office ID `1551`). |
-| **LC** | *Local Committee* - university/city-level committee. |
-| **MCP** *(AIESEC)* | *Member Committee President* - **not** to be confused with *Model Context Protocol* (see below). |
+| **EXPA** | *Experience Portal for AIESEC* — internal CRM & operations platform (`expa.aiesec.org` v3, `www.expa-v4.aiesec.org` v4). |
+| **GIS** | *Global Information System* — AIESEC's core backend (`gis-api.aiesec.org/graphql`). |
+| **YOP** | *Youth Opportunities Portal* — public candidate portal (`aiesec.org`). |
+| **POP** | *Partners Opportunities Portal* — partner/organization portal (`partners.aiesec.org`). |
+| **MC** | *Member Committee* — national board/entity (e.g., MC Colombia = office ID `1551`). |
+| **LC** | *Local Committee* — university/city-level committee. |
+| **MCP** *(AIESEC)* | *Member Committee President* — **not** to be confused with *Model Context Protocol* (see below). |
 | **GV / GTa / GTe** | AIESEC exchange programmes: Global Volunteer (`7`), Global Talent (`8`), Global Teacher (`9`). |
 | **SU / APP / APD / RE / FI / CO** | Exchange funnel stages: Sign Up, Applied, Approved, Realized, Finished, Completed. |
 | **E2E** | End-to-End analytics (tracking home-to-host funnel performance). |

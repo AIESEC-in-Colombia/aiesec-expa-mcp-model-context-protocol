@@ -13,7 +13,7 @@ Un servidor **Model Context Protocol** ligero y multiplataforma para el ecosiste
 
 ## Inicio Rápido (2 Opciones)
 
-### Opción 1: Servidor Local (`stdio` - Antigravity, Claude Desktop, Cursor, VS Code)
+### Opción 1: Servidor Local (`stdio` — Antigravity, Claude Desktop, Cursor, VS Code)
 
 Agrega esto a la configuración MCP de tu cliente:
 
@@ -36,7 +36,7 @@ Agrega esto a la configuración MCP de tu cliente:
 - O pasa `"EXPA_TOKEN": "tu-expa-v4-aiesec_token"` directamente.
 - O ejecuta `npx -y @aiesec-co/aiesec-expa-mcp-model-context-protocol login` para renovar tu sesión.
 
-### Opción 2: Servidor Docker (Streamable HTTP - Dokploy, n8n, Clientes Remotos)
+### Opción 2: Servidor Docker (Streamable HTTP — Dokploy, n8n, Clientes Remotos)
 
 ```bash
 docker compose up -d
@@ -49,15 +49,15 @@ docker compose up -d
 
 ## Documentación
 
-- [Referencia de APIs](../api-reference.md) - endpoints, staging, módulos de EXPA v3/v4, filtros e IDs
-- [Base de Conocimiento IM y Dev](../im-knowledge-base.md) - directorio del IM Hub, OAuth y guías oficiales
-- [Resource Center y Data Files](../resource-center.md) - archivo histórico mensual de CSVs (2021–2026)
-- [Arquitectura y Patrones de Diseño](../architecture.md) - diagrama y patrones aplicados
-- [Glosario](../glossary.md) - acrónimos de AIESEC y términos de MCP / Cloudflare Code Mode
+- [Referencia de APIs](../api-reference.md) — endpoints, staging, módulos de EXPA v3/v4, filtros e IDs
+- [Base de Conocimiento IM y Dev](../im-knowledge-base.md) — directorio del IM Hub, OAuth y guías oficiales
+- [Resource Center y Data Files](../resource-center.md) — archivo histórico mensual de CSVs (2021–2026)
+- [Arquitectura y Patrones de Diseño](../architecture.md) — diagrama y patrones aplicados
+- [Glosario](../glossary.md) — acrónimos de AIESEC y términos de MCP / Cloudflare Code Mode
 
 ## Licencia y Créditos
 
-**Creado por AIESECers, para AIESECers** - hecho con 💛💙❤️ desde Colombia 🇨🇴 para todos los AIESECers del mundo.
+**Creado por AIESECers, para AIESECers** — hecho con 💛💙❤️ desde Colombia 🇨🇴 para todos los AIESECers del mundo.
 
-- **Sergio Julian Zona Moreno** - Creador y mantenedor · [GitHub (@SergioZona)](https://github.com/SergioZona) · [LinkedIn](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
-- **Licencia:** MIT - Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (todos los derechos pertenecen a AIESEC International). Ver [LICENSE](../../LICENSE).
+- **Sergio Julian Zona Moreno** — Creador y mantenedor · [GitHub (@SergioZona)](https://github.com/SergioZona) · [LinkedIn](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
+- **Licencia:** AIESEC Internal Source-Available License — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (uso exclusivo para actividades oficiales de AIESEC; los AIESECers pueden usar, modificar y contribuir). Ver [LICENSE](../../LICENSE).
