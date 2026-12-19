@@ -2,7 +2,7 @@
 
 > **Terminology note:** In AIESEC, **MCP** means *Member Committee President*. Here, **Model Context Protocol** is the open AI tool standard ([modelcontextprotocol.io](https://modelcontextprotocol.io)). Both terms appear in the repo name for clarity and discoverability.
 
-🇺🇸 **English** · 🇪🇸 [Español](docs/i18n/README.es.md) · 🇧🇷 [Português](docs/i18n/README.pt.md) · 🇫🇷 [Français](docs/i18n/README.fr.md)
+🇺🇸 **English** · 🇪🇸 [Español](docs/translations/README.es.md) · 🇧🇷 [Português](docs/translations/README.pt.md) · 🇫🇷 [Français](docs/translations/README.fr.md)
 
 **Created by AIESECers, for AIESECers.** A lightweight, harness-agnostic **Model Context Protocol** server for AIESEC's **EXPA & GIS** ecosystem (`gis-api.aiesec.org/graphql` and `analytics.api.aiesec.org/v2`).
 
