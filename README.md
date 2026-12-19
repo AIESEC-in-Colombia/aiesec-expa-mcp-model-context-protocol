@@ -33,27 +33,17 @@ A production-ready, harness-agnostic **Model Context Protocol** server for AIESE
 
 ---
 
-## Available Tools
+## Available Tools (Lean 5-Tool Surface)
+
+Following Cloudflare's MCP best practice (small, composable tool surface), the server exposes **5 cohesive tools** backed by `ExpaFacade` over EXPA's two real backend APIs (`gis-api.aiesec.org/graphql` and `analytics.api.aiesec.org/v2`):
 
 | Tool | Mode | Description |
 | :--- | :--- | :--- |
-| `expa_get_current_person` | Read | Current authenticated user profile, home LC/MC, and positions |
-| `expa_introspect_schema` | Read | Inspect root Query/Mutation fields or any GraphQL `__type` |
-| `expa_search_people` | Read | Search signups/people by MC, LC, registration dates, status, query |
-| `expa_get_person` | Read | Get full profile details for a person by ID |
-| `expa_get_person_applications` | Read | List opportunity applications for a person |
-| `expa_search_applications` | Read | Search applications by LC/MC, status, programme (`7`=GV, `8`=GTa, `9`=GTe), dates |
-| `expa_get_application` | Read | Get full details for an application by ID |
-| `expa_search_opportunities` | Read | Search opportunities by programme, committees, status, query |
-| `expa_get_opportunity` | Read | Get full details for an opportunity by ID |
-| `expa_list_committees` | Read | List MCs and LCs with search/tag filters |
-| `expa_get_lc_alignments` | Read | Get university/city LC alignments for an office ID (e.g. `1551` for Colombia) |
-| `expa_get_performance_analytics` | Read | Aggregated analytics counts from `analytics.api.aiesec.org/v2` |
-| `expa_graphql_query` | Read | Execute any read-only GraphQL query (rejects mutations/subscriptions) |
-| `expa_update_person` | Write | Update fields on a person (`EXPA_ALLOW_MUTATIONS=true`) |
-| `expa_add_person_note` | Write | Add a CRM note to a person (`EXPA_ALLOW_MUTATIONS=true`) |
-| `expa_update_application_status` | Write | Transition application status (`EXPA_ALLOW_MUTATIONS=true` + `confirm: true`) |
-| `expa_graphql_mutation` | Write | Execute any GraphQL mutation (`EXPA_ALLOW_MUTATIONS=true`) |
+| `expa_me` | Read | Current authenticated user profile, home LC/MC, and active positions |
+| `expa_schema` | Read | Discover the live GIS GraphQL schema (root Query/Mutation fields or any `__type`) |
+| `expa_query` | Read | Execute any read-only GraphQL query (People, Applications, Opportunities, Organizations, Committees, Positions, Member Leads, Events, v4 Analytics) |
+| `expa_analytics` | Read | Aggregated stage counts from `analytics.api.aiesec.org/v2/applications/analyze.json` |
+| `expa_mutate` | Write | Execute any GraphQL mutation (requires `EXPA_ALLOW_MUTATIONS=true`; hidden when `EXPA_READ_ONLY=true`) |
 
 ---
 
