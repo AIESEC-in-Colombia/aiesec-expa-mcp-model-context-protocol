@@ -2,9 +2,11 @@
 
 > **Terminology note:** In AIESEC, **MCP** means *Member Committee President*. Here, **Model Context Protocol** is the open AI tool standard ([modelcontextprotocol.io](https://modelcontextprotocol.io)). Both terms appear in the repo name for clarity and discoverability.
 
+🇺🇸 **English** · 🇪🇸 [Español](docs/i18n/README.es.md) · 🇧🇷 [Português](docs/i18n/README.pt.md) · 🇫🇷 [Français](docs/i18n/README.fr.md)
+
 A lightweight, harness-agnostic **Model Context Protocol** server for AIESEC's **EXPA & GIS** ecosystem (`gis-api.aiesec.org/graphql` and `analytics.api.aiesec.org/v2`). Built by **AIESEC in Colombia** for any AIESEC entity worldwide.
 
-- **5 Lean Tools** covering all EXPA modules: `expa_me`, `expa_schema`, `expa_query`, `expa_analytics`, and guarded `expa_mutate` (disabled unless `EXPA_ALLOW_MUTATIONS=true`).
+- **5-Tool Minimal Surface** (adapted from Cloudflare's *Code Mode* `search` + `execute` pattern): discover schemas with `expa_schema`, execute queries with `expa_query`, run guarded mutations with `expa_mutate` (`EXPA_ALLOW_MUTATIONS=false` by default), plus `expa_me` and `expa_analytics`.
 - **4 Auth Adapters** (zero Playwright): **Interactive Browser Popup** (`popup`), **OAuth 2.0 PKCE** (`oauth`), **Static Token** (`token`), and **Remote Token Endpoint** (`remote`).
 
 ---
@@ -52,6 +54,7 @@ docker compose up -d
 - [IM & Developer Knowledge Base](docs/im-knowledge-base.md) — curated directory of IM Hub, OAuth, dev guides, and EXPA links
 - [Resource Center & Global Data Files](docs/resource-center.md) — monthly bulk CSV archive (2021–2026) and EXPA Resource Center directory
 - [Architecture & Design Patterns](docs/architecture.md) — diagram, Strategy/Factory/Adapter/Facade/Command patterns, folder structure
+- [Glossary](docs/glossary.md) — AIESEC acronyms, MCP concepts, and Cloudflare Code Mode explained
 
 ## Development (`pnpm`)
 
