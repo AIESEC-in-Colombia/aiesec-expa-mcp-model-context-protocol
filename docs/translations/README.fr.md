@@ -49,6 +49,9 @@ docker compose up -d
 - [Architecture & Design Patterns](../architecture.md)
 - [Glossaire](../glossary.md)
 
-## Licence
+## Licence & Crédits
 
-MIT — [AIESEC in Colombia](https://github.com/AIESEC-in-Colombia)
+**Créé par des AIESECers, pour les AIESECers** — fait avec 💛💙❤️ depuis la Colombie 🇨🇴 pour tous les AIESECers du monde.
+
+- **Sergio Julian Zona Moreno** — Créateur et mainteneur · [GitHub (@SergioZona)](https://github.com/SergioZona) · [LinkedIn](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
+- **Licence :** MIT — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (tous droits réservés à AIESEC International). Voir [LICENSE](../../LICENSE).

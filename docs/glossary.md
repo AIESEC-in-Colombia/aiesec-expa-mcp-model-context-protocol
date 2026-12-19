@@ -37,3 +37,47 @@ A shared reference for both **AIESEC domain acronyms** and **AI / Model Context 
 | **Strategy + Factory Pattern** | Swappable authentication adapters (`TokenProvider`) selected dynamically at runtime (`createTokenProvider`). |
 | **Adapter Pattern** | Wraps external APIs (GraphQL & Analytics REST v2) to normalize auth headers, retries, and error formats. |
 | **Command + Decorator Pattern** | Each MCP tool acts as a uniform command wrapped with shared JSON serialization, error handling, and write-safety guards. |
+
+---
+
+## 3. EXPA Statuses
+
+*Source: [About EXPA Statuses (Official AIESEC Doc)](https://docs.google.com/document/d/1z4sctE2XZj8Y94YIOaRbbdphWcw8vG6dlOprL1xMaC8/edit?usp=drive_link)*
+
+### People Statuses
+| Status | Meaning |
+| :--- | :--- |
+| `Open` | Registered on `aiesec.org`, has not applied to any opportunities yet. |
+| `Applied` | Applied to at least one opportunity. |
+| `Accepted` | Accepted to an opportunity and has signed the acceptance note. |
+| `Approved` | Confirmed for exchange, paid all fees, fulfilled all requirements, ready to go on exchange. |
+| `Finished` | Completed the exchange experience, pending required standards delivery to be marked `Completed`. |
+| `Completed` | Exchange experience completed and all required standards delivered. |
+| `Deleted` | Account has been deleted. |
+
+### Application Statuses
+| Status | Meaning |
+| :--- | :--- |
+| `Open` | Initial open application / available opportunity state on `aiesec.org`. |
+| `Accepted by Host` | Accepted by the hosting entity, pending EP signing the acceptance note. |
+| `Accepted` | Accepted and EP has signed the acceptance note. |
+| `Approved by Home` | Confirmed and fulfilled from home entity side, pending host entity approval. |
+| `Approved by Host` | Confirmed and fulfilled from host entity side, pending home entity approval. |
+| `Approved` | Confirmed by both sides, fees paid, requirements fulfilled, ready to go on exchange. |
+| `Realized` | EP has started work and is currently on the exchange experience. |
+| `Finished` | Experience ended, pending required standards delivery. |
+| `Completed` | Experience ended and all required standards delivered. |
+| `Rejected` | Did not pass one of the stages. |
+| `Withdrawn` | EP withdrew their application. |
+| `Declined` | EP declined to accept the experience. |
+| `Acceptance Broken` / `Approval Broken` / `Realization Broken` | Corresponding stage was broken after being reached. |
+
+### Opportunity Statuses
+| Status | Meaning |
+| :--- | :--- |
+| `Open` | Published and visible on `aiesec.org`. |
+| `Draft` | Not yet published on `aiesec.org`. |
+| `Under Review` | Submitted for review prior to publishing (triggered from POP only). |
+| `Removed` | Previously open, now unpublished from `aiesec.org`. |
+| `Expired` | Close date has passed. |
+| `All Openings Filled` | All openings for this opportunity have been filled. |
