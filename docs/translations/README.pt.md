@@ -1,4 +1,4 @@
-# Servidor Model Context Protocol para AIESEC EXPA
+﻿# Servidor Model Context Protocol para AIESEC EXPA
 
 > **Nota de terminologia:** Na AIESEC, **MCP** significa *Member Committee President*. Aqui, **Model Context Protocol** é o padrão aberto para integrar ferramentas a agentes de IA ([modelcontextprotocol.io](https://modelcontextprotocol.io)). Ambos os termos estão no nome do repositório para evitar confusão.
 
@@ -13,7 +13,7 @@ Um servidor **Model Context Protocol** leve e agnóstico para o ecossistema **EX
 
 ## Início Rápido (2 Opções)
 
-### Opção 1: Servidor Local (`stdio` — Antigravity, Claude Desktop, Cursor, VS Code)
+### Opção 1: Servidor Local (`stdio` - Antigravity, Claude Desktop, Cursor, VS Code)
 
 ```json
 {
@@ -30,7 +30,7 @@ Um servidor **Model Context Protocol** leve e agnóstico para o ecossistema **EX
 }
 ```
 
-### Opção 2: Servidor Docker (Streamable HTTP — Dokploy, n8n, Clientes Remotos)
+### Opção 2: Servidor Docker (Streamable HTTP - Dokploy, n8n, Clientes Remotos)
 
 ```bash
 docker compose up -d
@@ -51,7 +51,7 @@ docker compose up -d
 
 ## Licença e Créditos
 
-**Criado por AIESECers, para AIESECers** — feito com 💛💙❤️ da Colômbia 🇨🇴 para todos os AIESECers do mundo.
+**Criado por AIESECers, para AIESECers** - feito com 💛💙❤️ da Colômbia 🇨🇴 para todos os AIESECers do mundo.
 
-- **Sergio Julian Zona Moreno** — Criador e mantenedor · [GitHub (@SergioZona)](https://github.com/SergioZona) · [LinkedIn](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
-- **Licença:** MIT — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (todos os direitos pertencem à AIESEC International). Ver [LICENSE](../../LICENSE).
+- **Sergio Julian Zona Moreno** - Criador e mantenedor · [GitHub (@SergioZona)](https://github.com/SergioZona) · [LinkedIn](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
+- **Licença:** MIT - Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (todos os direitos pertencem à AIESEC International). Ver [LICENSE](../../LICENSE).

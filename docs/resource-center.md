@@ -1,4 +1,4 @@
-# EXPA Resource Center & Global Data Files Directory
+﻿# EXPA Resource Center & Global Data Files Directory
 
 A structured directory of the **EXPA Resource Center** (`https://expa.aiesec.org/resource-center`), highlighting the **active Global Data Files archive** (useful whenever you need historical bulk data without hitting the API) and key archival IM / API / operational pages.
 
@@ -40,7 +40,7 @@ When you need **historical or bulk analysis** across years without paginating `g
 | :--- | :--- | :--- | :--- |
 | **Data Files** | May 2025 | https://expa.aiesec.org/resource-center/pages/3174 | Monthly CSV archive (2021–2026) + Directory Sheet |
 | **Downloadable Data Documentation** | Mar 2021 | https://expa.aiesec.org/resource-center/pages/1553 | Links to [Google Doc](https://docs.google.com/document/d/1uh7kP3CogmOAIfKPndQmnvxb9m6nmzh3326C-eLEmC8/edit?usp=sharing) on exporting CSVs from People/Opportunities/Applications/Organizations CRMs |
-| **Analytics Add-on (Old)** | Mar 2024 | https://expa.aiesec.org/resource-center/pages/1552 | Deprecated store link — use `aies.ec/analytics-addon` on IM Hub instead |
+| **Analytics Add-on (Old)** | Mar 2024 | https://expa.aiesec.org/resource-center/pages/1552 | Deprecated store link - use `aies.ec/analytics-addon` on IM Hub instead |
 | **Signing up users through the API** | Apr 2022 | https://expa.aiesec.org/resource-center/pages/1429 | Documents `POST https://auth.aiesec.org/users.json` payload & `referral_type` |
 | **API Usage** | Apr 2020 | https://expa.aiesec.org/resource-center/pages/831 | Legacy overview (`api.aiesec.org`), links to `aies.ec/apigovernance`, Insomnia, Altair |
 | **Using Developer Tokens** | Apr 2020 | https://expa.aiesec.org/resource-center/pages/830 | Legacy guide to creating OAuth/developer apps |
@@ -63,7 +63,7 @@ When you need **historical or bulk analysis** across years without paginating `g
 
 ## 5. Operational Hubs & Resource Center Structure
 
-- **Views:** `All Pages` (133 total) — **Global Hub** (96 pages), **Regional Hub** (37 pages), **National Hub** (0), **Local Hub** (0).
+- **Views:** `All Pages` (133 total) - **Global Hub** (96 pages), **Regional Hub** (37 pages), **National Hub** (0), **Local Hub** (0).
 - **Notable Hubs:**
   - **GFB Knowledge Hub:** https://expa.aiesec.org/resource-center/pages/393 *(11 PDFs: legality, accounting, budgeting, pricing, auditing)*
   - **TM Hub:** https://expa.aiesec.org/resource-center/pages/442

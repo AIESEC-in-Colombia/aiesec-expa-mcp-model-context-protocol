@@ -1,10 +1,16 @@
-# AIESEC EXPA Model Context Protocol Server
+﻿# AIESEC EXPA Model Context Protocol Server
 
 > **Terminology note:** In AIESEC, **MCP** means *Member Committee President*. Here, **Model Context Protocol** is the open AI tool standard ([modelcontextprotocol.io](https://modelcontextprotocol.io)). Both terms appear in the repo name for clarity and discoverability.
 
 🇺🇸 **English** · 🇪🇸 [Español](docs/translations/README.es.md) · 🇧🇷 [Português](docs/translations/README.pt.md) · 🇫🇷 [Français](docs/translations/README.fr.md)
 
-**Created by AIESECers, for AIESECers.** A lightweight, harness-agnostic **Model Context Protocol** server for AIESEC's **EXPA & GIS** ecosystem (`gis-api.aiesec.org/graphql` and `analytics.api.aiesec.org/v2`).
+**Talk to your AIESEC EXPA data easily.** Created by AIESECers, for AIESECers: a simple, harness-agnostic **Model Context Protocol** server for AIESEC's **EXPA & GIS** ecosystem (`gis-api.aiesec.org/graphql` and `analytics.api.aiesec.org/v2`).
+
+### Why Use This?
+- **Ask questions in plain language:** Pull signups, applications, approvals, opportunities, and analytics without exporting CSVs or clicking through 10 filters.
+- **Works with your AI tool:** Plug into Antigravity, Claude Desktop, Cursor, VS Code, or n8n.
+- **Safe by default:** Read-only out of the box (`EXPA_ALLOW_MUTATIONS=false`), no passwords stored, and uses your own EXPA permissions.
+- **Built for any entity worldwide:** MC or LC, Colombia or anywhere in the global AIESEC network.
 
 - **5-Tool Minimal Surface** (adapted from Cloudflare's *Code Mode* `search` + `execute` pattern): discover schemas with `expa_schema`, execute queries with `expa_query`, run guarded mutations with `expa_mutate` (`EXPA_ALLOW_MUTATIONS=false` by default), plus `expa_me` and `expa_analytics`.
 - **4 Auth Adapters** (zero Playwright): **Interactive Browser Popup** (`popup`), **OAuth 2.0 PKCE** (`oauth`), **Static Token** (`token`), and **Remote Token Endpoint** (`remote`).
@@ -25,7 +31,7 @@ Your AI assistant will install what's needed and walk you through signing in wit
 
 ## Manual Quick Start (2 Options)
 
-### Option 1: Local Server (`stdio` — Antigravity, Claude Desktop, Cursor, VS Code)
+### Option 1: Local Server (`stdio` - Antigravity, Claude Desktop, Cursor, VS Code)
 
 Add this to your client's MCP config:
 
@@ -48,7 +54,7 @@ Add this to your client's MCP config:
 - Or pass `"EXPA_TOKEN": "your-expa-v4-aiesec_token"` directly.
 - Or run `npx -y @aiesec-co/aiesec-expa-mcp-model-context-protocol login` anytime to refresh your local session.
 
-### Option 2: Docker Server (Streamable HTTP — Dokploy, n8n, Remote Clients)
+### Option 2: Docker Server (Streamable HTTP - Dokploy, n8n, Remote Clients)
 
 ```bash
 docker compose up -d
@@ -62,11 +68,11 @@ docker compose up -d
 
 ## Documentation
 
-- [API Reference](docs/api-reference.md) — endpoints, staging URLs, live EXPA modules, filters, and IDs
-- [IM & Developer Knowledge Base](docs/im-knowledge-base.md) — curated directory of IM Hub, OAuth, dev guides, and EXPA links
-- [Resource Center & Global Data Files](docs/resource-center.md) — monthly bulk CSV archive (2021–2026) and EXPA Resource Center directory
-- [Architecture & Design Patterns](docs/architecture.md) — diagram, Strategy/Factory/Adapter/Facade/Command patterns, folder structure
-- [Glossary](docs/glossary.md) — AIESEC acronyms, EXPA statuses, MCP concepts, and Cloudflare Code Mode explained
+- [API Reference](docs/api-reference.md) - endpoints, staging URLs, live EXPA modules, filters, and IDs
+- [IM & Developer Knowledge Base](docs/im-knowledge-base.md) - curated directory of IM Hub, OAuth, dev guides, and EXPA links
+- [Resource Center & Global Data Files](docs/resource-center.md) - monthly bulk CSV archive (2021–2026) and EXPA Resource Center directory
+- [Architecture & Design Patterns](docs/architecture.md) - diagram, Strategy/Factory/Adapter/Facade/Command patterns, folder structure
+- [Glossary](docs/glossary.md) - AIESEC acronyms, EXPA statuses, MCP concepts, and Cloudflare Code Mode explained
 
 ## Development (`pnpm`)
 
@@ -79,12 +85,12 @@ pnpm typecheck && pnpm lint && pnpm test:coverage && pnpm build
 
 ## Creator & Contributor
 
-**Created by AIESECers, for AIESECers** — made with 💛💙❤️ from Colombia 🇨🇴 to all AIESECers in the world.
+**Created by AIESECers, for AIESECers** - made with 💛💙❤️ from Colombia 🇨🇴 to all AIESECers in the world.
 
-- **Sergio Julian Zona Moreno** — Creator & Maintainer
+- **Sergio Julian Zona Moreno** - Creator & Maintainer
   - GitHub: [@SergioZona](https://github.com/SergioZona)
   - LinkedIn: [Sergio Julian Zona Moreno](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
 
 ## License
 
-MIT — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (all rights belong to AIESEC International). See [LICENSE](LICENSE).
+MIT - Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (all rights belong to AIESEC International). See [LICENSE](LICENSE).

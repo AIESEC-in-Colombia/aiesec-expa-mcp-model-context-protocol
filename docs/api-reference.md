@@ -1,4 +1,4 @@
-# AIESEC EXPA & GIS API Reference
+﻿# AIESEC EXPA & GIS API Reference
 
 This document maps what each AIESEC API provides, how authentication works, the modules discovered via live exploration of EXPA v3 (`expa.aiesec.org`) and v4 (`www.expa-v4.aiesec.org`), and official references from the **AIESEC IM Hub**.
 
@@ -48,12 +48,12 @@ EXPA's entire frontend runs on just **two backend APIs** (plus a static changelo
 
 - **Product / Programme IDs:** `7` = GV (new), `8` = GTa, `9` = GTe *(legacy: `1` GV, `2` GT, `5` GE)*
 - **Sample Office IDs:**
-  - `1626` — AIESEC International (AI)
-  - `1627` — Americas
-  - `1629` — Europe
-  - `1630` — APAC
-  - `1632` — MEA
-  - `1551` — Colombia (MC Colombia)
+  - `1626` - AIESEC International (AI)
+  - `1627` - Americas
+  - `1629` - Europe
+  - `1630` - APAC
+  - `1632` - MEA
+  - `1551` - Colombia (MC Colombia)
 - **Analytics Query Params:** `access_token`, `start_date` (`YYYY-MM-DD`), `end_date` (`YYYY-MM-DD`), `performance_v3[office_id]`
 - **Token Lifetime:** Access tokens expire after **~2 hours** (refreshable with `refresh_token` in OAuth 2.0 mode).
 
@@ -73,7 +73,7 @@ EXPA's entire frontend runs on just **two backend APIs** (plus a static changelo
   - **05. Testing with the AIESEC Staging Environment** *(Jun 2024)*: https://docs.google.com/presentation/d/136ibryj8ZUY5dhGSp3scZ0uTDpZ5FESjaUmVXiusRSY/edit
 - **Additional Content Subfolder** (`gis-api schema.gql` snapshot from Apr 2024, `sample-response.json`, `List of Office IDs`): https://drive.google.com/drive/folders/1EhfbYPLfokkmzpQonN0i1BhZqWI231cO
 - **EXPA Guides Folder (`07. EXPA Guides`):** https://aies.ec/expa-guides
-- **EXPA Permissions Sheet** *(Dec 2023 — potentially outdated)*: https://docs.google.com/spreadsheets/d/18q42IQArf2Rg2lvs6SlVxMe79EtrEIxO4oIX1KFG0ho/edit?usp=sharing
+- **EXPA Permissions Sheet** *(Dec 2023 - potentially outdated)*: https://docs.google.com/spreadsheets/d/18q42IQArf2Rg2lvs6SlVxMe79EtrEIxO4oIX1KFG0ho/edit?usp=sharing
 - **AIESEC Analytics Google Sheets Add-on Guide** *(Jun 2024)*: https://aies.ec/analytics-addon
 - **EXPA Basics (Interactive Guide):** https://docs.google.com/presentation/d/e/2PACX-1vTXAxJKbRsQ813izMBmFAUQjHcW9NdHs-X7yNcE3Z4tisvznuK8wlY522F-Raxvh2HMC9pq3SR-3z90/pub?delayms=10000&loop=false&start=false
 - **EXPA Support Hub:** `https://support.aiesec.org/` *(currently renders an empty page)*

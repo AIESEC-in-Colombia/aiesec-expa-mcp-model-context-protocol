@@ -1,4 +1,4 @@
-# Serveur Model Context Protocol pour AIESEC EXPA
+﻿# Serveur Model Context Protocol pour AIESEC EXPA
 
 > **Note de terminologie :** Dans AIESEC, **MCP** signifie *Member Committee President*. Ici, **Model Context Protocol** désigne le standard ouvert permettant aux clients IA d'utiliser des outils externes ([modelcontextprotocol.io](https://modelcontextprotocol.io)).
 
@@ -13,7 +13,7 @@ Un serveur **Model Context Protocol** léger et agnostique pour l'écosystème *
 
 ## Démarrage Rapide (2 Options)
 
-### Option 1 : Serveur Local (`stdio` — Antigravity, Claude Desktop, Cursor, VS Code)
+### Option 1 : Serveur Local (`stdio` - Antigravity, Claude Desktop, Cursor, VS Code)
 
 ```json
 {
@@ -30,7 +30,7 @@ Un serveur **Model Context Protocol** léger et agnostique pour l'écosystème *
 }
 ```
 
-### Option 2 : Serveur Docker (Streamable HTTP — Dokploy, n8n, Clients Distants)
+### Option 2 : Serveur Docker (Streamable HTTP - Dokploy, n8n, Clients Distants)
 
 ```bash
 docker compose up -d
@@ -51,7 +51,7 @@ docker compose up -d
 
 ## Licence & Crédits
 
-**Créé par des AIESECers, pour les AIESECers** — fait avec 💛💙❤️ depuis la Colombie 🇨🇴 pour tous les AIESECers du monde.
+**Créé par des AIESECers, pour les AIESECers** - fait avec 💛💙❤️ depuis la Colombie 🇨🇴 pour tous les AIESECers du monde.
 
-- **Sergio Julian Zona Moreno** — Créateur et mainteneur · [GitHub (@SergioZona)](https://github.com/SergioZona) · [LinkedIn](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
-- **Licence :** MIT — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (tous droits réservés à AIESEC International). Voir [LICENSE](../../LICENSE).
+- **Sergio Julian Zona Moreno** - Créateur et mainteneur · [GitHub (@SergioZona)](https://github.com/SergioZona) · [LinkedIn](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
+- **Licence :** MIT - Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (tous droits réservés à AIESEC International). Voir [LICENSE](../../LICENSE).
