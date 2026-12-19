@@ -79,7 +79,7 @@ pnpm typecheck && pnpm lint && pnpm test:coverage && pnpm build
 
 ## Creator & Contributor
 
-**Created by AIESECers, for AIESECers** — made with ❤️ from Colombia to all AIESECers in the world.
+**Created by AIESECers, for AIESECers** — made with 💛💙❤️ from Colombia 🇨🇴 to all AIESECers in the world.
 
 - **Sergio Julian Zona Moreno** — Creator & Maintainer
   - GitHub: [@SergioZona](https://github.com/SergioZona)

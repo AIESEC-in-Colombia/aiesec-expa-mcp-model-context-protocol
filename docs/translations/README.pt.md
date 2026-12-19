@@ -51,7 +51,7 @@ docker compose up -d
 
 ## Licença e Créditos
 
-**Criado por AIESECers, para AIESECers** — feito com ❤️ da Colômbia para todos os AIESECers do mundo.
+**Criado por AIESECers, para AIESECers** — feito com 💛💙❤️ da Colômbia 🇨🇴 para todos os AIESECers do mundo.
 
 - **Sergio Julian Zona Moreno** — Criador e mantenedor · [GitHub (@SergioZona)](https://github.com/SergioZona) · [LinkedIn](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
 - **Licença:** MIT — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (todos os direitos pertencem à AIESEC International). Ver [LICENSE](../../LICENSE).
