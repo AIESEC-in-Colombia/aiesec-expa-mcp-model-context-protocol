@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/AIESEC-in-Colombia/aiesec-expa-mcp-model-context-protocol/compare/v0.1.1...v0.1.2) (2026-12-19)
+
+
+### Features
+
+* **auth:** auto-capture EXPA token from Chrome/Edge login popup ([#13](https://github.com/AIESEC-in-Colombia/aiesec-expa-mcp-model-context-protocol/issues/13)) ([2876ce4](https://github.com/AIESEC-in-Colombia/aiesec-expa-mcp-model-context-protocol/commit/2876ce4f30f303ed2ee7a13be3ede64da3bc26fe))
+
 ## [0.1.1](https://github.com/AIESEC-in-Colombia/aiesec-expa-mcp-model-context-protocol/compare/v0.1.0...v0.1.1) (2026-12-19)
 
 
