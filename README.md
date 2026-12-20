@@ -94,4 +94,9 @@ pnpm typecheck && pnpm lint && pnpm test:coverage && pnpm build
 
 ## License
 
-**AIESEC Internal Source-Available License** — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)**. Free for AIESEC entities and AIESECers to use, modify, and contribute for official AIESEC activities; external/commercial reuse is not permitted without written permission. See [LICENSE](LICENSE).
+**AIESEC Internal Source-Available License**
+Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)**
+
+- Free for AIESEC entities and AIESECers to use, modify, and contribute for official AIESEC activities.
+- External or commercial reuse is not permitted without written permission.
+- Full text: [LICENSE](LICENSE)
