@@ -83,7 +83,7 @@ export function registerExpaTools(server: McpServer, facade: ExpaFacade): void {
     'expa_analytics',
     'Get aggregated EXPA performance analytics stage counts (Sign up, Applications, Accepted, Approvals, Realizations, Finished, Completed) from analytics.api.aiesec.org/v2/applications/analyze.json.',
     {
-      office_id: z.number().int().describe('MC or LC entity ID (e.g. 1551 for Colombia, 1858 for Externado).'),
+      office_id: z.number().int().describe('MC or LC entity ID (e.g. 1626 for AIESEC International, or your MC/LC office ID from expa_me).'),
       start_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD format'),
       end_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD format'),
     },

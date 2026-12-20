@@ -12,7 +12,7 @@ A shared reference for both **AIESEC domain acronyms** and **AI / Model Context 
 | **GIS** | *Global Information System* — AIESEC's core backend (`gis-api.aiesec.org/graphql`). |
 | **YOP** | *Youth Opportunities Portal* — public candidate portal (`aiesec.org`). |
 | **POP** | *Partners Opportunities Portal* — partner/organization portal (`partners.aiesec.org`). |
-| **MC** | *Member Committee* — national board/entity (e.g., MC Colombia = office ID `1551`). |
+| **MC** | *Member Committee* — national board/entity (find your office ID via `expa_me` or `allCommittees`). |
 | **LC** | *Local Committee* — university/city-level committee. |
 | **MCP** *(AIESEC)* | *Member Committee President* — **not** to be confused with *Model Context Protocol* (see below). |
 | **GV / GTa / GTe** | AIESEC exchange programmes: Global Volunteer (`7`), Global Talent (`8`), Global Teacher (`9`). |

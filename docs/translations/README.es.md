@@ -4,7 +4,7 @@
 
 🇺🇸 [English](../../README.md) · 🇪🇸 **Español** · 🇧🇷 [Português](README.pt.md) · 🇫🇷 [Français](README.fr.md)
 
-Un servidor **Model Context Protocol** ligero y multiplataforma para el ecosistema **EXPA y GIS** de AIESEC (`gis-api.aiesec.org/graphql` y `analytics.api.aiesec.org/v2`). Creado por **AIESEC en Colombia** para cualquier entidad de AIESEC en el mundo.
+Un servidor **Model Context Protocol** ligero y multiplataforma para el ecosistema **EXPA y GIS** de AIESEC (`gis-api.aiesec.org/graphql` y `analytics.api.aiesec.org/v2`). Creado por AIESECers para cualquier entidad de AIESEC en el mundo.
 
 - **Superficie mínima de 5 herramientas** (inspirada en el enfoque *Code Mode* de Cloudflare: descubrir con `expa_schema` y ejecutar con `expa_query` / `expa_mutate`), más `expa_me` y `expa_analytics`. Las mutaciones están deshabilitadas por defecto (`EXPA_ALLOW_MUTATIONS=false`).
 - **4 adaptadores de autenticación** (sin Playwright): **Popup interactivo en navegador** (`popup`), **OAuth 2.0 PKCE** (`oauth`), **Token estático** (`token`) y **Endpoint remoto de token** (`remote`).
@@ -57,7 +57,7 @@ docker compose up -d
 
 ## Licencia y Créditos
 
-**Creado por AIESECers, para AIESECers** — hecho con 💛💙❤️ desde Colombia 🇨🇴 para todos los AIESECers del mundo.
+**Creado por AIESECers, para AIESECers** — hecho con 💛💙❤️ desde Colombia para todos los AIESECers del mundo.
 
 - **Sergio Julian Zona Moreno** — Creador y mantenedor · [GitHub (@SergioZona)](https://github.com/SergioZona) · [LinkedIn](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
 - **Licencia:** AIESEC Internal Source-Available License — Copyright © 2026 **[AIESEC International Inc.](https://aiesec.org)** (uso exclusivo para actividades oficiales de AIESEC; los AIESECers pueden usar, modificar y contribuir). Ver [LICENSE](../../LICENSE).
