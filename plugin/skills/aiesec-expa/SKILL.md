@@ -22,7 +22,7 @@ description: Safe usage patterns and domain conventions for the AIESEC EXPA Mode
 - **Analytics** (13 views across `expa.aiesec.org/analytics/*` and `expa-v4.aiesec.org/analytics/performance`)
 
 ## Key Domain Conventions
-- **Sample Office IDs:** `1626` AI, `1627` Americas, `1629` Europe, `1630` APAC, `1632` MEA, `1551` Colombia (MC)
+- **Sample Office IDs:** `1626` AI, `1627` Americas, `1629` Europe, `1630` APAC, `1632` MEA
 - **Programme IDs:** `7` = Global Volunteer (GV), `8` = Global Talent (GTa), `9` = Global Teacher (GTe) *(legacy: `1/2/5`)*
 - **Pagination:** Keep `per_page <= 100` (recommended `25` or `50`). Check `paging.total_pages` before iterating.
 - **Bulk / Historical Data (2021–2026):** For multi-year exports instead of heavy API pagination, use the official **Global Data Files CSV archive** (`http://aies.ec/data-files`, documented in `docs/resource-center.md`).
