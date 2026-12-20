@@ -87,9 +87,10 @@ pnpm typecheck && pnpm lint && pnpm test:coverage && pnpm build
 
 **Created by AIESECers, for AIESECers** — made with 💛💙❤️ from Colombia 🇨🇴 to all AIESECers in the world.
 
-- **Sergio Julian Zona Moreno** — Creator & Maintainer
-  — GitHub: [@SergioZona](https://github.com/SergioZona)
-  — LinkedIn: [Sergio Julian Zona Moreno](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
+**Sergio Julian Zona Moreno** — Creator & Maintainer
+
+[![GitHub](https://img.shields.io/badge/GitHub-%40SergioZona-181717?style=flat-square&logo=github)](https://github.com/SergioZona)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Sergio%20Julian%20Zona%20Moreno-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/sergio-julian-zona-moreno/?locale=es)
 
 ## License
 
