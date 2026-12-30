@@ -24,6 +24,10 @@ export interface AutoCaptureOptions {
   pollIntervalMs?: number;
   browserPath?: string;
   onValidate?: (token: string) => Promise<boolean>;
+  spawnFn?: typeof spawn;
+  fetchFn?: typeof fetch;
+  fetchCookiesFn?: typeof fetchCookiesOverCdp;
+  webSocketCtor?: typeof WebSocket;
 }
 
 const DEFAULT_TARGET_URL = 'https://expa.aiesec.org';
@@ -83,9 +87,10 @@ export async function getFreeLocalPort(): Promise<number> {
 export async function fetchCookiesOverCdp(
   wsUrl: string,
   urls: string[] = ['https://expa.aiesec.org', 'https://www.expa-v4.aiesec.org'],
+  webSocketCtor: typeof WebSocket = WebSocket,
 ): Promise<CdpCookie[]> {
   return new Promise((resolve, reject) => {
-    const ws = new WebSocket(wsUrl);
+    const ws = new webSocketCtor(wsUrl);
     const timer = setTimeout(() => {
       ws.close();
       reject(new Error('CDP Network.getCookies timed out'));
@@ -156,6 +161,9 @@ export async function captureTokenWithBrowserPopup(options: AutoCaptureOptions =
   const cookieName = options.cookieName ?? DEFAULT_COOKIE_NAME;
   const timeoutMs = options.timeoutMs ?? 5 * 60 * 1000;
   const pollIntervalMs = options.pollIntervalMs ?? 1200;
+  const spawnFn = options.spawnFn ?? spawn;
+  const fetchFn = options.fetchFn ?? fetch;
+  const fetchCookiesFn = options.fetchCookiesFn ?? fetchCookiesOverCdp;
 
   const port = await getFreeLocalPort();
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aiesec-expa-login-'));
@@ -164,7 +172,7 @@ export async function captureTokenWithBrowserPopup(options: AutoCaptureOptions =
   let closed = false;
 
   try {
-    proc = spawn(
+    proc = spawnFn(
       browserPath,
       [
         `--app=${targetUrl}`,
@@ -190,12 +198,16 @@ export async function captureTokenWithBrowserPopup(options: AutoCaptureOptions =
       }
 
       try {
-        const res = await fetch(`http://127.0.0.1:${port}/json/list`);
+        const res = await fetchFn(`http://127.0.0.1:${port}/json/list`);
         if (res.ok) {
           const targets = (await res.json()) as CdpTarget[];
           const pageTarget = targets.find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
           if (pageTarget?.webSocketDebuggerUrl) {
-            const cookies = await fetchCookiesOverCdp(pageTarget.webSocketDebuggerUrl);
+            const cookies = await fetchCookiesFn(
+              pageTarget.webSocketDebuggerUrl,
+              undefined,
+              options.webSocketCtor,
+            );
             const match = cookies.find((c) => c.name === cookieName && c.value);
             if (match?.value) {
               const token = normalizeToken(match.value);
