@@ -20,7 +20,7 @@ Um servidor **Model Context Protocol** leve e agnóstico para o ecossistema **EX
   "mcpServers": {
     "aiesec-expa": {
       "command": "npx",
-      "args": ["-y", "@aiesec-co/aiesec-expa-mcp-model-context-protocol"],
+      "args": ["-y", "aiesec-expa-mcp-model-context-protocol"],
       "env": {
         "EXPA_AUTH_MODE": "auto",
         "EXPA_ALLOW_MUTATIONS": "false"
