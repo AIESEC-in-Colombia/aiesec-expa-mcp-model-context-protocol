@@ -40,7 +40,7 @@ Add this to your client's MCP config:
   "mcpServers": {
     "aiesec-expa": {
       "command": "npx",
-      "args": ["-y", "@aiesec-co/aiesec-expa-mcp-model-context-protocol"],
+      "args": ["-y", "aiesec-expa-mcp-model-context-protocol"],
       "env": {
         "EXPA_AUTH_MODE": "auto",
         "EXPA_ALLOW_MUTATIONS": "false"
@@ -52,7 +52,7 @@ Add this to your client's MCP config:
 
 - Leave `EXPA_TOKEN` empty to use the **Interactive Browser Popup** (caches token at `~/.aiesec-expa-mcp/token.json`).
 - Or pass `"EXPA_TOKEN": "your-expa-v4-aiesec_token"` directly.
-- Or run `npx -y @aiesec-co/aiesec-expa-mcp-model-context-protocol login` anytime to refresh your local session.
+- Or run `npx -y aiesec-expa-mcp-model-context-protocol login` anytime to refresh your local session.
 
 ### Option 2: Docker Server (Streamable HTTP — Dokploy, n8n, Remote Clients)
 
